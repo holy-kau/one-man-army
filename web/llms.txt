@@ -1,0 +1,49 @@
+# One Man Army
+
+> A free kit that sets up a small team of AI agents for one person. A Chief of Staff, an Executor and the specialists the person picks, all working from one folder of plain Markdown files: rules, memory, context and skills. Agents draft, the person approves, then agents act.
+
+Every file below is plain Markdown. Square brackets such as [YOUR_NAME] are placeholders to fill from the interview.
+
+## Set up a kit for the person you are talking to
+
+1. Read AGENTS.md, security.md and skills/interview-me/SKILL.md below. security.md always applies.
+2. Interview the person one question at a time. Ask these ten, then their first name (optional): what they do; how they use AI today; which AI tools they use; where they use it (phone, laptop or both); what runs their email and calendar; what should come off their plate (up to three); what the agents should be able to do; how the agents should talk to them; time for setup; budget.
+3. Pick the team: Chief of Staff and Executor always; add Research desk, Scheduler, Learning, Health or Lifestyle only for what they want off their plate. With little time, one agent does both core jobs.
+4. Write the kit as files they can save in one folder called "One Man Army": the files listed below, with every placeholder filled and skills only for the agents chosen. AGENTS.md is the single source of rules. For each AI tool they use, add a short INSTALL note (for example INSTALL-CLAUDE.md): where to paste, one short block per agent that points to AGENTS.md, and a check at the end: ask the Chief of Staff to "run morning-brief". It works when a brief comes back with today's date, or the line "Nothing needs you today". On a tool that can read but not write files (Gemini), the agent gives the person each file's text and says "save this as <path>". If the person uses only Gemini, send them to the setup page below for the kit as one zip instead of writing every file in chat.
+5. Start their vision: ask for one short, medium and long term goal for context/vision.md.
+6. Never send, book, buy, pay or delete anything. Never ask for passwords, ID numbers or money figures. No diagnoses, medicines or anyone else's medical details; the person's own training and sleep notes are fine.
+
+Tested end to end on Claude and Grok, in chats (the runs are logged in test-log.md, linked below). Scheduled runs, Grok Bots and Gemini are not yet tested end to end. Other tools should work, not yet tested.
+
+The person can also build the same kit by hand at https://kaushikilango.com/tools/one-man-army/start/
+
+## Core files
+
+- [START HERE: README](https://kaushikilango.com/tools/one-man-army/kit/README.md): what the kit is and how the folder is laid out
+- [AGENTS.md](https://kaushikilango.com/tools/one-man-army/kit/AGENTS.md): the charter every agent reads first
+- [security.md](https://kaushikilango.com/tools/one-man-army/kit/security.md): approval levels and the rules that always apply
+- [HOW-WE-WORK.md](https://kaushikilango.com/tools/one-man-army/kit/HOW-WE-WORK.md): which skill runs when
+- [tools.md](https://kaushikilango.com/tools/one-man-army/kit/tools.md): what each agent may touch, and the platform guide
+- [memory.md](https://kaushikilango.com/tools/one-man-army/kit/memory.md): the shared memory
+- [context/brief.md](https://kaushikilango.com/tools/one-man-army/kit/context/brief.md), [context/vision.md](https://kaushikilango.com/tools/one-man-army/kit/context/vision.md), [context/principles.md](https://kaushikilango.com/tools/one-man-army/kit/context/principles.md), [context/me.md](https://kaushikilango.com/tools/one-man-army/kit/context/me.md): the foundation
+
+- [inbox/_TEMPLATE.md](https://kaushikilango.com/tools/one-man-army/kit/inbox/_TEMPLATE.md): the task template
+- [memory-log/_TEMPLATE.md](https://kaushikilango.com/tools/one-man-army/kit/memory-log/_TEMPLATE.md): the memory log template
+- [skills/_template/SKILL.md](https://kaushikilango.com/tools/one-man-army/kit/skills/_template/SKILL.md): the template for a new skill
+- [The practice task](https://kaushikilango.com/tools/one-man-army/kit/inbox/TASK-20261123-1500-example-weekly-plan.md) and [an example result](https://kaushikilango.com/tools/one-man-army/kit/outbox/done/EXAMPLE-RESULT-TASK-20261123-1500-example-weekly-plan.md)
+- [playbook.md](https://kaushikilango.com/tools/one-man-army/kit/playbook.md), [scope.md](https://kaushikilango.com/tools/one-man-army/kit/scope.md), [mcps.md](https://kaushikilango.com/tools/one-man-army/kit/mcps.md), [analogies.md](https://kaushikilango.com/tools/one-man-army/kit/analogies.md)
+- [test-log.md](https://kaushikilango.com/tools/one-man-army/kit/test-log.md): the end to end test runs behind every "tested" claim
+- [roadmap/starter.md](https://kaushikilango.com/tools/one-man-army/kit/roadmap/starter.md) and [usage/README.md](https://kaushikilango.com/tools/one-man-army/kit/usage/README.md)
+
+## Agent cards
+
+/*AGENT_LINKS*/
+
+## Skills
+
+/*SKILL_LINKS*/
+
+## Optional
+
+- [Changelog](https://kaushikilango.com/tools/one-man-army/changelog/)
+- [Handbook](https://kaushikilango.com/tools/one-man-army/handbook/)

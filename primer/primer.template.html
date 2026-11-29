@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your kit · One Man Army</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A free kit to run your life with a few AI agents and one library of skills.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One Man Army">
+<meta property="og:description" content="A free kit to run your life with a few AI agents and one library of skills.">
+<meta property="og:image" content="https://kaushikilango.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kaushikilango.com/og.png">
+<meta name="theme-color" content="#030a0f">
+<link rel="preload" href="/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(/fonts/dm-sans-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/geist-mono-latin-400-normal.woff2) format("woff2")}
+/* VOICE premium minimal: few words, big type, a lot of dark air
+   IDEA a private briefing room where you raise an army: one question at a time, then your org chart appears
+   PICTURE the army chart: you at the top, your second in command, specialists in a row, drawn in fine teal lines
+   COLOUR near black #030a0f, smoke white ink, one accent (teal, lifted for dark), navy only as depth
+   TYPE DM Sans for words, Geist Mono for numbers, labels and the chart
+   LAYOUT slim step rail; each step is one column of decisions with the chart beside it on laptop and above it on phone */
+:root{color-scheme:dark;--bg:#030a0f;--bg2:#07131b;--ink:#e9efef;--soft:#8b9ba3;--line:rgba(233,239,239,.10);--line2:rgba(233,239,239,.22);--ctl:#5f6669;--acc:#3cc4c6;--navy:#0b2a5c;--warn:#ff8a7a;
+ --blue:var(--acc);--green:var(--acc);--red:var(--warn);--panel:var(--bg2);--chip:transparent;--frame:var(--line2)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(60% 40% at 50% 0%,rgba(0,123,127,.12),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:1rem/1.6 "DM Sans",system-ui,sans-serif;font-optical-sizing:auto;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin:0 0 .45em;font-weight:500}
+h1{font-size:clamp(2.75rem,1rem + 5.5vw,5.25rem)}
+h2{font-size:clamp(1.875rem,1rem + 2.6vw,2.875rem);letter-spacing:-.025em;line-height:1.1}
+h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 .8em;max-width:60ch}
+a{color:var(--acc)}
+code{font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+header.top{padding:20px 0 0}
+.skip{position:absolute;left:16px;top:-60px;z-index:10;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:0.9375rem}.skip:focus-visible{top:12px;outline:2px solid var(--acc);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:40px;font-size:0.9375rem}
+.bar a{color:var(--soft);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bar .mark{color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.bar .links{display:flex;gap:20px}
+@media(hover:hover){.bar a:hover{color:var(--ink)}}
+.meta{font-family:"Geist Mono",monospace;font-size:0.8125rem;color:var(--soft);letter-spacing:.02em;margin:0 0 22px}
+.meta i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:10px;box-shadow:0 0 10px var(--acc)}
+.lead{color:var(--soft);font-size:1.1875rem;max-width:44ch}
+.lead b{color:var(--ink);font-weight:500}
+.how{display:flex;flex-wrap:wrap;gap:10px 32px;list-style:none;padding:0;margin:28px 0 0;font-size:0.9375rem}
+@media(max-width:600px){.how{flex-direction:column;gap:8px}}
+.how span{font:400 0.8125rem "Geist Mono",monospace;color:var(--acc);margin-right:10px}
+.qg{font:400 0.8125rem "Geist Mono",monospace;color:var(--acc);letter-spacing:.02em;margin:48px 0 20px;padding-top:22px;border-top:1px solid var(--line)}
+.qg:first-child{margin-top:0;padding-top:0;border-top:0}
+.rules{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;font-size:0.9375rem;color:var(--soft)}
+.rules b{color:var(--ink);font-weight:500}
+.rail{display:flex;gap:4px;padding:0;margin:36px 0 0;list-style:none;border-bottom:1px solid var(--line)}
+.rail li{flex:none}
+@media(max-width:600px){.rail{gap:0}.rail li{flex:1}.rail button{width:100%;padding-inline:0;text-align:center}.rail button .l{display:none}.rail button .n{margin:0}}
+.rail button{flex:none;white-space:nowrap;font:400 0.8125rem/1 "Geist Mono",monospace;color:var(--soft);background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;padding:14px 12px;min-height:44px;cursor:pointer}
+.rail button[aria-current=step]{color:var(--ink);border-bottom-color:var(--acc)}
+.rail button .n{margin-right:8px;color:var(--soft)}
+.rail button.done .n{color:var(--acc)}
+main.wrap{padding-top:28px;padding-bottom:72px}
+section.step{display:none}
+section.step.on{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){section.step.on{animation:none}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr);gap:32px}}
+.sticky{position:sticky;top:24px}
+@media(max-width:900px){.sticky{position:static;order:-1}}
+.q{border:0;padding:0;margin:0 0 30px}
+.q legend{font-weight:500;font-size:1.125rem;margin-bottom:10px;padding:0;letter-spacing:-.01em}
+.q .hint{color:var(--soft);font-size:0.875rem;margin:-6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--ctl);border-radius:999px;font-size:0.9375rem;color:var(--soft);transition:border-color .15s,background-color .15s,color .15s,transform .1s ease-out}
+.chips input:checked+span{border-color:var(--acc);color:var(--ink);background:rgba(60,196,198,.10)}
+.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+input[type=text],textarea,select{font:1rem/1.4 "DM Sans",sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--ctl);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical;font-family:"Geist Mono",monospace;font-size:0.8125rem}
+select option{background:var(--bg2)}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{font:500 0.9375rem/1 "DM Sans",sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+@media(hover:hover){.btn:hover{background:var(--acc);border-color:var(--acc)}}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--ctl)}
+@media(hover:hover){.btn.ghost:hover{background:none;border-color:var(--ink)}}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.3;cursor:not-allowed;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.note{font-size:0.875rem;color:var(--soft)}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.privacy{font-family:"Geist Mono",monospace;font-size:0.8125rem;color:var(--soft);margin:0 0 34px;padding-left:14px;border-left:1px solid var(--acc)}
+.privacy b{color:var(--ink);font-weight:400}
+/* the army chart */
+.board{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(11,42,92,.25),transparent 70%);font-family:"Geist Mono",monospace}
+.board .bt{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:22px}
+.board .bt b{font-weight:400;font-size:0.8125rem;color:var(--acc);letter-spacing:.06em;text-transform:lowercase}
+.board .bt i{font-style:normal;color:var(--soft);font-size:0.8125rem}
+.tier{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;position:relative;padding-bottom:22px}
+.tier+.tier::before{content:"";position:absolute;top:-22px;left:50%;height:22px;border-left:1px solid var(--line2)}
+.card{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;min-width:128px;max-width:210px;text-align:center;line-height:1.3;background:var(--bg)}
+.card .who{display:block;font-size:0.8125rem;color:var(--ink)}
+.card .what{display:block;font-size:0.8125rem;color:var(--soft);margin-top:2px}
+.card .tool{display:inline-block;margin-top:6px;font-size:0.8125rem;color:var(--acc)}
+.card.you{border-color:var(--ink)}
+.card.cos{border-color:var(--acc)}
+.card.later{border-style:dashed;opacity:.82}
+.side{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:4px}
+.notes{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:12px;align-items:center}
+.notes svg{flex:none}
+.notes b{font-weight:400;font-size:0.8125rem}
+.notes span{font-size:0.8125rem;color:var(--soft);display:block}
+.yes{margin-top:10px;color:var(--soft);font-size:0.8125rem}
+.yes::first-letter{color:var(--acc)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.seg button{font:400 0.875rem/1 "DM Sans",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ctl);border-radius:999px;background:none;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:rgba(60,196,198,.10)}
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px}
+.lesson{padding:26px;background:var(--bg)}
+.lesson h3{display:flex;gap:12px;align-items:baseline;font-size:1.25rem}
+.lesson h3 em{font-style:normal;font-family:"Geist Mono",monospace;color:var(--acc);font-size:0.8125rem}
+.lesson p{color:var(--soft);font-size:0.9375rem}
+.lesson .pic{color:var(--ink);font-size:0.9375rem}
+.try{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;font-size:0.8438rem;color:var(--soft)}
+.try b{display:block;font:400 0.8125rem "Geist Mono",monospace;color:var(--acc);margin-bottom:6px}
+/* tools */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{font:400 0.875rem/1 "DM Sans",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ctl);border-radius:999px;background:none;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--ink);color:var(--ink)}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:600px){.pc{grid-template-columns:minmax(0,1fr)}}
+.pc ul{margin:0;padding-left:18px;color:var(--soft);font-size:0.9375rem}.pc li{margin-bottom:8px}
+.pc h4{margin:0 0 10px;font:400 0.8125rem "Geist Mono",monospace;letter-spacing:.06em}
+.pro h4{color:var(--acc)}.con h4{color:var(--warn)}
+.fit{font-size:0.875rem;margin-top:16px;color:var(--soft)}
+.fit b{color:var(--ink);font-weight:500}
+.assign{max-width:640px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;align-items:center}
+.assign label{font-size:0.9375rem}
+@media(max-width:600px){.assign{grid-template-columns:minmax(0,1fr)}}
+/* checklist */
+ol.check{list-style:none;padding:0;margin:24px 0 0;counter-reset:s;max-width:760px}
+ol.check li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.check input{width:22px;height:22px;margin:3px 0 0 4px;accent-color:var(--acc)}
+ol.check h3{margin:0 0 4px;font-size:1.125rem}
+ol.check h3::before{content:counter(s,decimal-leading-zero) "  ";font:400 0.8125rem "Geist Mono",monospace;color:var(--acc);vertical-align:3px}
+ol.check li.ticked h3{color:var(--soft);text-decoration:line-through}
+ol.check p{font-size:0.9375rem;margin:0;color:var(--soft)}
+.files{display:grid;gap:6px}
+.file{border:1px solid var(--line);border-radius:12px}
+.file summary{cursor:pointer;padding:12px 16px;font:400 0.8125rem "Geist Mono",monospace;min-height:44px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.file summary span{color:var(--soft)}
+pre{margin:0;padding:14px 16px;background:var(--bg2);font:.8125rem/1.55 "Geist Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;border-top:1px solid var(--line);color:#c9d4d6}
+.copy{font:400 0.8125rem/1 "Geist Mono",monospace;border:1px solid var(--ctl);background:none;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+@media(hover:hover){.copy:hover{border-color:var(--acc);color:var(--acc)}}
+.consent{border:1px solid var(--line2);border-radius:16px;padding:22px 24px}
+.consent h3{font-size:1.125rem}
+.consent ul{padding-left:18px;margin:0 0 12px;color:var(--soft);font-size:0.9375rem}
+.consent p{font-size:0.9375rem;color:var(--soft)}.consent p b{color:var(--ink);font-weight:500}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.twocol{grid-template-columns:minmax(0,1fr)}}
+.agree{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;margin:14px 0;font-size:0.9375rem}
+.agree input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}
+.warn{color:var(--warn);font-size:0.8125rem;min-height:1.2em}
+.counts{width:100%;border-collapse:collapse;font-size:0.875rem}
+.counts td,.counts th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;font-weight:400}
+.counts th{font:400 0.8125rem "Geist Mono",monospace;color:var(--soft)}
+.counts td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.stack td:first-child{color:var(--soft);font-family:"Geist Mono",monospace;font-size:0.8125rem}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0;text-align:left!important}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font:400 0.8125rem "Geist Mono",monospace;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+body.compact .lead{display:none}body.compact h1{font-size:clamp(1.75rem,1rem + 1.7vw,2.375rem);margin:0}body.compact .rail{margin-top:18px}
+footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:0.8125rem;color:var(--soft)}
+footer b{color:var(--ink);font-weight:500}
+/* press: answers on touch down */
+.btn,.seg button,.tabs button,.copy,.rail button,.file summary{transition:transform .1s ease-out,border-color .15s,background-color .15s,color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active,.seg button:active,.tabs button:active,.copy:active,.rail button:active,.chips input:active+span{transform:scale(.97)}
+.file summary:active{background:var(--bg2)}
+.chips label,.agree,.agree input,ol.check input{touch-action:manipulation}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:active,.seg button:active,.tabs button:active,.copy:active,.rail button:active,.chips input:active+span{transform:none;opacity:.7}}
+@media(prefers-contrast:more){:root{--soft:#c5d0d4;--line:rgba(233,239,239,.4);--line2:#8b9ba3;--ctl:#c5d0d4}body{background:var(--bg)}.board{background:none}.card.later{opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <nav class="bar" aria-label="One Man Army"><a class="mark" href="../">One Man Army</a><span class="links"><a href="../handbook/">Handbook</a><a href="../changelog/">Changelog</a></span></nav>
+    <h1>Create your kit</h1>
+    <p class="lead">Ten questions, then a kit filled in with your answers.</p>
+    <ol class="rail" id="rail"></ol>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+<section class="step" id="s-about" data-title="You">
+  <div style="max-width:680px">
+    <h2>Tell us about you.</h2>
+    <p class="note">Ten questions. Examples are ticked. The setup page sends nothing. Once you paste your kit into an AI, that AI's privacy terms apply.</p>
+    <div style="margin-top:32px"></div>
+    <form id="qs" autocomplete="off"></form>
+    <details class="file" style="margin-top:8px"><summary>Safe by default <span>five rules</span></summary><div style="padding:0 16px 16px">
+      <ul class="rules" style="margin-top:4px">
+        <li><b>You approve. Then they act.</b> Nothing is sent, paid, booked or deleted without your yes.</li>
+        <li><b>Sensitive stays offline.</b> No money, IDs or passwords in any file. No diagnoses, medicines or anyone else's medical details; your own training and sleep notes are fine.</li>
+        <li><b>Links are suspect.</b> Agents never open links or attachments in email.</li>
+        <li><b>Unsure means stop.</b> They ask. They never guess.</li>
+        <li><b>Least access.</b> Each agent sees only what its skills need.</li>
+      </ul>
+      <p class="note" style="margin:12px 0 0">The full rules are in <code>security.md</code>.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="step" id="s-team" data-title="Team">
+  <div style="max-width:720px">
+    <h2>Meet your team.</h2>
+    <p id="frame" style="font-size:1.3125rem;margin-top:6px"></p>
+    <p class="note" id="worldWhy"></p>
+    <h3 style="margin-top:34px">Few agents. Great skills.</h3>
+    <div id="starter" class="files" style="margin:14px 0 30px"></div>
+    <details class="file"><summary>Your world, translated <span>every kit term</span></summary><div style="padding:6px 16px 14px" id="amap"></div></details>
+    <p class="note" style="margin-top:22px">Prefer another world?</p>
+    <div class="seg" role="group" aria-label="Switch world" id="aseg"></div>
+  </div>
+</section>
+
+<section class="step" id="s-basics" data-title="Basics">
+  <h2>Twelve ideas.</h2>
+  <p class="note">Optional. A minute each, with a line to try in any AI.</p>
+  <div class="lessons" id="lessons"></div>
+</section>
+
+<section class="step" id="s-tools" data-title="Tools">
+  <h2>Pick your tools. Don't marry them.</h2>
+  <div class="panel" id="rec" style="margin-bottom:22px"></div>
+  <h3>Who runs on what</h3>
+  <p class="note">Matched to your answers. Change anything.</p>
+  <div class="assign" id="assign" style="margin-bottom:28px"></div>
+  <h3>Pros and cons</h3>
+  <p class="note">Checked 23 Nov 2026. Plans change; check prices before you pay.</p>
+  <div class="tabs" role="tablist" id="ttabs"></div>
+  <div id="tpanel" class="panel"></div>
+  <h3 style="margin-top:40px">Connect your apps</h3>
+  <p class="note">One at a time, only when a skill needs it. Guide: <code>mcps.md</code>.</p>
+  <div id="mcp" class="panel"></div>
+</section>
+
+<section class="step" id="s-setup" data-title="Set up">
+  <h2>One sitting. Then it runs.</h2>
+  <p id="setupLead" class="note"></p>
+  <ol class="check" id="check"></ol>
+  <div class="twocol" style="margin-top:48px;max-width:1000px">
+    <div class="panel"><h3>Ten minutes a day</h3><ol class="note" style="padding-left:18px;margin:0">
+      <li><b style="color:var(--ink);font-weight:500">Morning, 3 min.</b> Read the brief.</li>
+      <li><b style="color:var(--ink);font-weight:500">Morning, 2 min.</b> Make the one decision it asks for.</li>
+      <li><b style="color:var(--ink);font-weight:500">Midday, 3 min.</b> File one task as a three line brief.</li>
+      <li><b style="color:var(--ink);font-weight:500">Evening, 2 min.</b> “Check the outbox.” Yes, no or redo.</li></ol></div>
+    <div class="panel"><h3>Four weeks</h3><ol class="note" style="padding-left:18px;margin:0">
+      <li><b style="color:var(--ink);font-weight:500">Week 1.</b> Chief of Staff, Executor, morning brief. Nothing else.</li>
+      <li><b style="color:var(--ink);font-weight:500">Week 2.</b> Add one specialist.</li>
+      <li><b style="color:var(--ink);font-weight:500">Week 3.</b> Inbox and outbox, twice a day.</li>
+      <li><b style="color:var(--ink);font-weight:500">Week 4.</b> First weekly review. Cut what you don't use.</li></ol></div>
+  </div>
+  <div class="panel" style="margin-top:20px;max-width:1000px"><h3>Safe to undo</h3><p class="note" style="margin:0">Say stop. It halts, lists what it changed and logs the correction. If your folder is in Google Drive, OneDrive or Dropbox, its version history lets you roll back.</p></div>
+  <p class="note" style="margin-top:28px"><button class="copy" type="button" id="reset">Clear my answers</button></p>
+</section>
+
+<section class="step" id="s-kit" data-title="Kit">
+  <h2>Your kit is ready.</h2>
+  <p class="note">Your agents, their skills and the rules. Filled in with your answers.</p>
+  <div class="row" style="margin:20px 0 8px"><button class="btn" id="dl" type="button">Download kit (.zip)</button><span class="note" id="dlnote"></span></div>
+  <div style="max-width:760px;margin:32px 0 48px"><div id="board3"></div></div>
+  <div class="grid2">
+    <div>
+      <div class="panel" style="margin-bottom:16px"><b>Optional skills</b><p class="note" style="margin:4px 0 10px">Your agents' skills are already in. Add extras:</p><div class="chips" id="extras" role="group" aria-label="Optional skills"></div></div>
+      <label class="panel row" style="margin-bottom:16px;align-items:flex-start;gap:12px"><input type="checkbox" id="optin" style="width:22px;height:22px;margin-top:3px"><span><b>Count skill runs</b><br><span class="note">One line per run, kept in your folder: date, skill, tool, outcome. Your weekly review uses it to cut what you don't use. Off by default.</span></span></label>
+      <details class="file"><summary>What's inside <span id="fcount"></span></summary><div class="files" id="files" style="padding:6px 10px 12px"></div></details>
+    </div>
+    <div class="sticky">
+      <div class="panel">
+        <h3>First message</h3>
+        <p class="note">Send this after pasting the instructions. It checks each agent understood.</p>
+        <div id="firsts"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="nav" id="nav"><button class="btn ghost" type="button" id="prev">Back</button><button class="btn" type="button" id="next">Next</button></div>
+</main>
+<footer><div class="wrap">One Man Army kit v2 · Free to share · Not medical or professional advice. Keep confidential and client data out of consumer AI. · <b>Built by kaushik.md</b></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- settings the kit owner fills in ---------- */
+const CONFIG = {
+  version: "oma-v2.0-2026-11-26"
+};
+
+const KIT = /*KIT_JSON*/;
+
+/* ---------- data ---------- */
+const QS = [
+  {id:"role", g:"You", t:"What do you do?", hint:"Pick one, or type your own.", text:"roleText", ph:"GP, teacher, founder", type:"one", opts:[["health","Healthcare"],["uniformed","Military or police"],["business","Business, finance or law"],["tech","Tech or engineering"],["education","Education or research"],["creative","Creative or media"],["student","Student"],["home","Home or caregiving"],["retired","Retired"],["other","Something else"]], def:""},
+  {id:"comfort", t:"How do you use AI today?", type:"one", opts:[["never","Not yet"],["few","Now and then"],["weekly","Most days"],["daily","I've built projects or agents"]], def:"few"},
+  {id:"tools", t:"Which AI do you use?", hint:"Pick any.", type:"many", opts:[["chatgpt","ChatGPT"],["claude","Claude"],["gemini","Gemini"],["grok","Grok"],["muse","Muse"],["perplexity","Perplexity"],["copilot","Copilot"],["deepseek","DeepSeek"],["other","Other"],["none","None yet"]], text:"toolsOther", ph:"Other: which?", def:["chatgpt"]},
+  {id:"devices", t:"Where do you use it?", type:"one", opts:[["phone","Mostly phone"],["both","Phone and laptop"],["laptop","Mostly laptop"]], def:"both"},
+  {id:"eco", t:"What runs your email and calendar?", type:"one", opts:[["google","Google"],["microsoft","Microsoft"],["apple","Apple"],["mix","A mix"]], def:"google"},
+  {id:"focus", g:"What you want", t:"What should come off your plate?", hint:"Up to three.", type:"many", max:3, opts:[["schedule","Schedule"],["study","Study"],["health","Exercise and sleep"],["life","Social life and travel"],["research","Reading and research"],["writing","Emails and writing"],["admin","Admin"]], def:["schedule","study"]},
+  {id:"needs", t:"What should your agents do?", hint:"Pick any.", type:"many", opts:[["twoway","Message me first"],["auto","Work while I sleep"],["research","Research with sources"],["writing","Careful writing"],["inbox","Work in my email and files"],["private","Keep things offline"]], def:["twoway"]},
+  {id:"tone", t:"How should they talk?", type:"one", opts:[["short","Short and direct"],["friendly","Friendly"],["teacher","Explain why"],["formal","Formal"]], def:"short"},
+  {id:"time", g:"Your limits", t:"Time for setup", type:"one", opts:[["15","15 minutes"],["60","An hour"],["eve","An evening"]], def:"60"},
+  {id:"budget", t:"Budget", type:"one", opts:[["free","Free only"],["one","One paid plan"],["two","Two paid plans"]], def:"one"}
+];
+const TOOLS = {
+  claude:{n:"Claude", pro:["Careful reasoning, long documents and writing. A natural Executor.","Projects keep instructions, files and memory together.","Reads a skills folder natively.","Scheduled tasks run in the cloud while your computer sleeps.","Can ask before every connected action."], con:["Schedules and Cowork need a paid plan.","You set things up deliberately; less happens on its own.","Connecting apps takes a few minutes the first time."], fit:"the Executor: deep work, writing and the record.", where:"a Project's instructions, one Project per agent", sched:"a scheduled task", paid:"paid plan for schedules"},
+  chatgpt:{n:"ChatGPT", pro:["The app most people already know.","Projects, custom GPTs and scheduled tasks cover every role.","Agent mode handles longer tasks across your apps and files."], con:["Schedules and agent mode sit in paid tiers, and limits change often.","Long agent runs can drift. Keep tasks small.","One chat for everything blurs roles."], fit:"an all round start, especially if you already use it.", where:"a Project's instructions, or a custom GPT per agent", sched:"a scheduled task", paid:"paid plan for schedules"},
+  gemini:{n:"Gemini", pro:["Lives inside Gmail, Drive and Calendar. Light setup on Google.","Deep Research makes a strong Research desk.","Gems save each agent as a reusable assistant."], con:["Up to 10 active schedules.","Scheduled answers are prepared ahead, so news can be slightly old.","Connect carefully: research needs no inbox access."], fit:"Google households, and the Research desk.", where:"a Gem per agent", sched:"a scheduled action", paid:"free to start"},
+  grok:{n:"Grok Bot", pro:["Built for a team of named agents, each with a role and memory.","Works in the cloud while your laptop is closed. Up to 50 routines per Bot.","Messages you first and chats back on your phone.","Approvals per action: once, always or never."], con:["Paid only, from the X Premium tier up.","A weekly allowance, so heavy weeks are hard to predict.","All Bots share one computer and its logins. A separate Bot is not a wall.","You can't choose the model, and it changes fast."], fit:"the Chief of Staff and specialists, if you want things to run on their own.", where:"each Bot's role instructions", sched:"a routine on the Bot", paid:"paid only"},
+  muse:{n:"Muse", pro:["Free to start. On phone, desktop and WhatsApp: the easiest first step.","Plans ahead, works in the background, comes back with ideas.","Asks before sending or buying: once, always or never.","Runs on its own secure virtual computer."], con:["New in Sept 2026, so less tested in a team like this.","Best with files on your own device. A shared folder needs thought.","Built to act, so set strict approvals on day one.","Check what you share with Meta, and turn off training if you prefer."], fit:"a phone first start with little setup.", where:"the first message of a chat, asking Muse to keep it as standing instructions", sched:"asking Muse to do it daily at that time", paid:"free to start"},
+  perplexity:{n:"Perplexity", pro:["Every answer has sources you can check.","Spaces keep an agent's instructions and files together.","Can follow a topic and send updates, depending on plan."], con:["Built to find and summarise, not to run your day.","Less suited to long agent work.","Check plans before relying on schedules."], fit:"the Research desk.", where:"a Space per agent", sched:"a scheduled task or topic update, or a calendar reminder", paid:"free to start"},
+  deepseek:{n:"DeepSeek", pro:["Strong reasoning at little or no cost.","Open models you can also run offline."], con:["Few connectors or schedules in the app.","Check where your data is stored before sharing anything personal."], fit:"a thinking partner on a budget.", where:"a saved prompt you paste at the start of each chat", sched:"a calendar reminder", paid:"free to start"},
+  copilot:{n:"Copilot", pro:["Fits if life runs on Outlook, OneDrive and Teams.","Familiar Microsoft sign in."], con:["Not yet tested with this kit.","Check plans and scheduling before relying on it."], fit:"Microsoft homes and offices.", where:"its custom instructions, or an agent per role", sched:"its scheduling feature, or a calendar reminder", paid:"check plans"},
+  local:{n:"Offline model", pro:["The most private. Runs on your own computer.","No monthly cost."], con:["Needs a capable laptop and more setup.","Usually no schedules or calendar."], fit:"a private extra, later.", where:"its system prompt", sched:"a calendar reminder you act on", paid:"free"}
+};
+const ROLES = {
+  chief:{k:"Chief of Staff", file:"chief-of-staff", lane:"chief", what:"runs the day", job:"Runs your day. Every morning: what do you need to know?", nogo:"Never acts without your yes.", skills:["morning-brief","outbox-report","calendar-keeper"]},
+  executor:{k:"Executor", file:"executor", lane:"executor", what:"deep work, keeps the record", job:"Does the deep work. Keeps the record. The only one who edits memory and skills.", nogo:"Never sends without your yes.", skills:["inbox-processor","memory-sync","memory-audit","weekly-review","interview-me","new-skill-from-chat"]},
+  research:{k:"Research desk", file:"research-desk", lane:"research", what:"cited research", job:"Finds the evidence. Cites every source.", nogo:"Never touches calendar, email or money.", skills:["research-brief","daily-digest"]},
+  scheduler:{k:"Scheduler", file:"scheduler", lane:"scheduler", what:"time and admin", job:"Guards your time. Drafts your replies.", nogo:"Never accepts work or sends for you.", skills:["schedule-check"]},
+  learning:{k:"Learning", file:"learning", lane:"learning", what:"study plans", job:"Turns study into small, planned blocks.", nogo:"Never invents a source.", skills:["daily-digest"]},
+  health:{k:"Health", file:"health", lane:"health", what:"habits coach", job:"Coaches sleep, training and habits.", nogo:"Never diagnoses, prescribes or books.", skills:["health-coach"]},
+  lifestyle:{k:"Lifestyle", file:"lifestyle", lane:"lifestyle", what:"social, travel, life admin", job:"Shortlists plans, trips and places.", nogo:"Never books, pays or messages anyone.", skills:["lifestyle-scout"]}
+};
+const VOICE={chief:["Chief of Staff","You run my day: the brief, the outbox, the calendar and routing. Every morning you ask one question first: does {nm} need to know anything?","act without my yes, edit memory, context or skills, or send me several decisions at once"],executor:["Executor","You do the deep work and keep the record. You are the only agent who edits memory.md, context/, skills/ and the root files.","send, book, pay or delete without my yes on that item, write to the calendar, or invent a fact or source"],research:["Research desk","You do cited research and file clean briefs to outbox/.","invent a citation or link, touch my calendar, email or money files, or edit memory, context or skills"],scheduler:["Scheduler","You guard my time: score every offered slot, check clashes, and draft the reply I send myself.","accept or decline anything, send a message, or put pay figures in any file"],learning:["Learning agent","You keep me learning: study plans in planned blocks, and the daily pack screened into three key points.","invent a source, write to the calendar, or nag"],health:["Health agent","You coach my training, recovery, sleep and habits. You are a coach, not my clinician.","diagnose, prescribe, book or buy anything, or store medical detail in the shared folder"],lifestyle:["Lifestyle agent","You help with life outside work: plans, travel, hobbies and shortlists, one recommendation at a time.","book, buy, message people or sign anything without my yes"]};
+const REPORTS={chief:"You report to me directly; you are my single reporting line.",executor:"You report to me through outbox/; Chief of Staff tells me what you filed.",research:"You file to outbox/; Chief of Staff reports it to me.",scheduler:"You report through Chief of Staff, or to me directly when a slot is time sensitive.",learning:"You send me the daily pack directly; everything else goes through Chief of Staff.",health:"You coach me directly during a session; the weekly summary goes through Chief of Staff.",lifestyle:"You report through Chief of Staff."};
+const EXTRAS={"use-case-scout":{owner:"chief",n:"Use case scout",d:"weekly ideas from how others use agents, scored against your goals"},"idea-scorer":{owner:"executor",n:"Idea scorer",d:"one rubric for big choices: one pick and a cut list"},"wiki-ingest":{owner:"executor",n:"Wiki ingest",d:"file what is worth keeping into your own knowledge base"}};
+const TESTED={claude:"tested end to end in chats; scheduled tasks not yet (see test-log.md)",grok:"tested end to end in grok.com chats; Bots and routines not yet (see test-log.md)"};
+const testLabel=t=>TESTED[t]||"should work, not yet tested end to end";
+const CHECK={"morning-brief":"a brief comes back with today's date, or the line \u201cNothing needs you today\u201d","inbox-processor":"it works the practice task and a RESULT lands in outbox/","research-brief":"it asks for your question, then files a brief with links you can check","schedule-check":"it asks what was offered, then scores it and drafts a reply you send yourself","daily-digest":"it builds a short digest with sources, or asks what fields to follow","health-coach":"it asks about your week, then proposes a plan and waits for your yes","lifestyle-scout":"it asks what you want, then brings one shortlist"};
+const MAKE={claude:"a Project",chatgpt:"a Project or a custom GPT",gemini:"a Gem",grok:"a Bot",perplexity:"a Space",copilot:"an agent",muse:"a chat",deepseek:"a saved prompt",local:"a saved system prompt"};
+const PFILE={claude:"CLAUDE.md",chatgpt:"CHATGPT.md",gemini:"GEMINI.md",grok:"GROK.md",muse:"MUSE.md",perplexity:"PERPLEXITY.md",copilot:"COPILOT.md",deepseek:"DEEPSEEK.md",local:"LOCAL-MODEL.md"};
+function skillsOf(r){ return ROLES[r].skills.concat(Object.keys(EXTRAS).filter(x=>EXTRAS[x].owner===r&&S.extras.includes(x))); }
+const PICS = {
+  office:{n:"Office", board:"company", you:"Owner", chief:"Office manager", executor:"Senior manager", research:"Research analyst", spec:"Department lead", notes:"Company files", notesSub:"the files everyone works from", yes:"▲ Owner signs off on money, contracts and anything public", yesShort:"sign off", inbox:"the in tray and out tray", rounds:"the daily stand up", inj:"an email saying \u201curgent, transfer money now\u201d", front:"the one page summary", brief:"a tight brief to your team", manual:"the staff handbook"},
+  army:{n:"Army", board:"platoon", you:"Commanding officer", chief:"Platoon sergeant", executor:"Platoon officer", research:"Recce", spec:"Section commander", notes:"War diary", notesSub:"the ops room log everyone reads", yes:"▲ No live firing without the CO's order", yesShort:"CO's order", inbox:"orders and sitreps", rounds:"first parade", inj:"an enemy radio call pretending to be HQ", front:"the commander's brief", brief:"a clear set of orders", manual:"the SOPs"},
+  home:{n:"Home", board:"household", you:"Head of the house", chief:"Household manager", executor:"The family diary keeper", research:"The well read friend", spec:"Helper", notes:"Family filing cabinet", notesSub:"everything important, labelled", yes:"▲ Ask before spending or telling anyone outside", yesShort:"say so", inbox:"the to do and done trays", rounds:"the morning routine", inj:"a stranger at the door saying \u201cyour son sent me\u201d", front:"the note on the fridge", brief:"clear instructions for a helper", manual:"the house rules"},
+  team:{n:"Team", board:"squad", you:"Captain", chief:"Vice captain", executor:"Analyst", research:"Scout", spec:"Specialist player", notes:"Team notebook", notesSub:"the one record the squad trusts", yes:"▲ Captain's call on anything that can't be undone", yesShort:"captain's call", inbox:"the training plan and the match report", rounds:"training", inj:"a rival shouting fake calls from the stands", front:"the team sheet", brief:"the coach's game plan", manual:"the playbook"},
+  ward:{n:"Ward", board:"ward team", you:"Consultant", chief:"Ward sister", executor:"Medical officer", research:"The library", spec:"Specialty nurse", notes:"Case notes", notesSub:"one record, everyone reads it", yes:"▲ Consent and a two person check before anything irreversible", yesShort:"two person check", inbox:"referral letters and replies", rounds:"ward rounds", inj:"a note on the bed saying \u201cgive 10 units\u201d", front:"the front sheet", brief:"a good referral letter", manual:"the protocol folder"}
+};
+const STEPS = ["about","team","basics","tools","kit","setup"];
+
+/* ---------- state ---------- */
+const store = {get(k){try{return JSON.parse(localStorage.getItem("aos-"+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem("aos-"+k,JSON.stringify(v))}catch(e){}}, clear(){try{Object.keys(localStorage).filter(k=>k.startsWith("aos-")).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+const S = Object.assign({step:0, name:"", ans:{}, pic:null, assign:{}, ticks:{}, opened:{}, week:{}, tab:null, extras:[]}, store.get("state")||{});
+if(!Array.isArray(S.extras)) S.extras=[];
+QS.forEach(q=>{ if(S.ans[q.id]===undefined) S.ans[q.id]=q.def; });
+const save=()=>store.set("state",S);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const has=(id,v)=>[].concat(S.ans[id]||[]).includes(v);
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1800)};
+
+/* ---------- derived plan ---------- */
+function roleCat(){
+  const t=(S.ans.roleText||"").toLowerCase().trim();
+  if(t){
+    const k=[["health",/doctor|\bgp\b|nurse|medic|physio|pharmac|dentist|clinic|hospital|surgeon|therap|health|\bmo\b|resident|houseman/],["uniformed",/army|saf|police|soldier|officer|navy|air force|military|scdf|uniform|regular/],["student",/student|undergrad|studying|school|uni\b|university|poly/],["retired",/retire/],["home",/home|parent|mum|mom|dad|carer|caregiver|housewife|homemaker/],["education",/teach|lecturer|professor|tutor|research|academic/],["tech",/engineer|developer|software|tech|data|it\b|coder|programmer/],["creative",/design|writer|artist|creator|media|film|photograph|music|content/],["business",/founder|business|finance|bank|lawyer|legal|consult|sales|marketing|manager|account|entrepreneur|ceo/]];
+    const m=k.find(([,re])=>re.test(t)); return m?m[0]:(S.ans.role||"other");
+  }
+  return S.ans.role||"";
+}
+function inferWorld(){
+  const a=S.ans, r=roleCat();
+  if(r==="health") return ["ward","you work in healthcare"];
+  if(r==="uniformed") return ["army","you serve in uniform"];
+  if(r==="student") return ["team","most students have played in a team"];
+  if(["home"].includes(r)) return ["home","you run a home"];
+  if(r==="retired") return ["home","home is your base now"];
+  return ["office","you work with teams"];
+}
+function autoPic(){ return inferWorld()[0]; }
+function pic(){ if(!S.worldSet) S.ans.world=autoPic(); return PICS[S.ans.world]||PICS.office; }
+function lanes(){
+  const f=[].concat(S.ans.focus||[]); const L=["chief","executor"];
+  if(f.includes("research")) L.push("research");
+  if(f.includes("schedule")) L.push("scheduler");
+  if(f.includes("study")) L.push("learning");
+  if(f.includes("health")) L.push("health");
+  if(f.includes("life")) L.push("lifestyle");
+  return L;
+}
+function dayOne(){ const L=lanes(); const spec=L.filter(l=>!["chief","executor"].includes(l)); const limit=(S.ans.time==="15"||S.ans.comfort==="never")?0:1; return ["chief","executor"].concat(spec.slice(0,limit)); }
+function merged(){ return S.ans.time==="15" && (S.ans.comfort==="never"||S.ans.comfort==="few"); }
+function suggest(){
+  let t=[].concat(S.ans.tools||[]).filter(x=>x!=="none"&&x!=="other"&&TOOLS[x]); const b=S.ans.budget;
+  if(b==="free") t=t.filter(x=>!["grok"].includes(x));
+  if(!t.length){ t=[ S.ans.devices==="phone"||S.ans.comfort==="never" ? (S.ans.eco==="google"?"gemini":"muse") : (S.ans.eco==="google"?"gemini":S.ans.eco==="microsoft"?"copilot":"claude") ]; }
+  const pick=(...pref)=>pref.find(p=>t.includes(p))||t[0];
+  const executor=pick("claude","chatgpt","gemini","copilot","deepseek","grok","muse","perplexity");
+  let chief=t.length>1 ? pick(S.ans.comfort==="daily"?"grok":"_", S.ans.eco==="google"?"gemini":"_", S.ans.devices==="phone"?"muse":"_", "grok","muse","gemini","chatgpt","claude","copilot") : executor;
+  if(chief==="gemini"){ const w=["grok","claude"].find(x=>t.includes(x)); if(w) chief=w; }
+  if(b==="one") chief=executor;
+  const research=b==="one"?executor:pick("perplexity","gemini",executor);
+  const out={chief, executor, research};
+  ["scheduler","learning","health","lifestyle"].forEach(l=>out[l]=chief);
+  return out;
+}
+function plan(){ const s=suggest(); const a={}; Object.keys(ROLES).forEach(r=>a[r]=S.assign[r]||s[r]); return a; }
+function toolList(){ const p=plan(); return [...new Set(lanes().map(l=>p[l]))]; }
+function folderWord(){ return {google:"Google Drive",microsoft:"OneDrive",apple:"iCloud Drive"}[S.ans.eco]||"Google Drive or OneDrive"; }
+
+/* ---------- step rail ---------- */
+function rail(){
+  $("rail").innerHTML=STEPS.map((s,i)=>`<li><button type="button" aria-label="Step ${i+1}: ${esc($("s-"+s).dataset.title)}" data-go="${i}" ${i===S.step?'aria-current="step"':''} class="${i<S.step?'done':''}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="l">${esc($("s-"+s).dataset.title)}</span></button></li>`).join("");
+}
+function go(i){
+  S.step=Math.max(0,Math.min(STEPS.length-1,i)); save();
+  STEPS.forEach((s,j)=>$("s-"+s).classList.toggle("on",j===S.step));
+  document.body.classList.toggle("compact",S.step>0);
+  $("prev").style.visibility=S.step?"visible":"hidden";
+  $("next").textContent=S.step===STEPS.length-1?"Back to start":"Next: "+$("s-"+STEPS[S.step+1>=STEPS.length?0:S.step+1]).dataset.title;
+  if(location.hash!=="#"+STEPS[S.step]) history.replaceState(null,"","#"+STEPS[S.step]);
+  render(); window.scrollTo({top:0});
+}
+
+/* ---------- questions ---------- */
+function renderQs(){
+  $("qs").innerHTML=`<div class="q"><label for="nm" style="font-weight:500;font-size:1.125rem;letter-spacing:-.01em">First name <span class="note">(optional)</span></label><input type="text" id="nm" value="${esc(S.name)}" maxlength="40" style="margin-top:10px"></div>`+
+  QS.map((q,i)=>`${q.g&&i?`<p class="qg">${esc(q.g)}</p>`:""}<fieldset class="q"><legend>${esc(q.t)}</legend>${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}${q.type==="text"?`<input type="text" data-txt="${q.id}" value="${esc(S.ans[q.id]||"")}" maxlength="60" placeholder="${esc(q.ph||"")}" style="margin-top:8px">`:`<div class="chips">${q.opts.map(([v,l])=>`<label><input type="${q.type==="one"?"radio":"checkbox"}" name="${q.id}" value="${v}" ${has(q.id,v)?"checked":""}><span>${esc(l)}</span></label>`).join("")}</div>${q.text?`<input type="text" data-txt="${q.text}" value="${esc(S.ans[q.text]||"")}" maxlength="60" placeholder="${esc(q.ph||"")}" style="margin-top:10px">`:""}`}</fieldset>`).join("");
+}
+$("qs").addEventListener("input",e=>{
+  const el=e.target;
+  if(el.id==="nm"){ S.name=el.value.trim(); save(); return; }
+  if(el.dataset.txt){ S.ans[el.dataset.txt]=el.value.trim(); if(el.dataset.txt==="toolsOther"&&el.value.trim()&&!has("tools","other")){ S.ans.tools=[].concat(S.ans.tools||[]).filter(x=>x!=="none").concat("other"); document.querySelectorAll('input[name="tools"]').forEach(x=>x.checked=S.ans.tools.includes(x.value)); } S.assign={}; if(!S.worldSet) S.ans.world=autoPic(); save(); return; }
+  const q=QS.find(x=>x.id===el.name); if(!q) return;
+  if(q.type==="one") S.ans[q.id]=el.value;
+  else{
+    let v=[...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>x.value);
+    const ex=["none","nothing"].find(x=>q.opts.some(o=>o[0]===x));
+    if(ex && el.value===ex && el.checked) v=[ex]; else if(ex) v=v.filter(x=>x!==ex);
+    if(q.max && v.length>q.max){ v=v.filter(x=>x!==el.value); el.checked=false; toast("Up to "+q.max); }
+    S.ans[q.id]=v; document.querySelectorAll(`input[name="${q.id}"]`).forEach(x=>x.checked=v.includes(x.value));
+  }
+  S.assign={}; if(!S.worldSet) S.ans.world=autoPic(); save();
+});
+
+/* ---------- the whiteboard ---------- */
+function board(id){
+  const P=pic(), p=plan(), L=lanes(), D=dayOne();
+  const card=(cls,who,what,tool,later)=>`<div class="card ${cls}${later?" later":""}"><span class="who">${esc(who)}</span><span class="what">${esc(what)}</span>${tool?`<span class="tool">${esc(TOOLS[tool].n)}</span>`:""}${later?`<span class="what">week 2</span>`:""}</div>`;
+  const specs=L.filter(l=>!["chief","executor","research"].includes(l));
+  const nm=S.name||"You";
+  $(id).innerHTML=`<div class="board" role="img" aria-label="Your army"><div class="bt"><b>your ${esc(P.board)}</b><i>${L.length} agents</i></div>
+   <div class="tier">${card("you",P.you,nm+" · final say")}</div>
+   <div class="tier">${card("cos",P.chief,merged()?"runs the day + thinks":"runs the day",p.chief)}</div>
+   ${specs.length?`<div class="tier">${specs.map(l=>card("",P.spec,ROLES[l].k.toLowerCase(),p[l],!D.includes(l))).join("")}</div>`:""}
+   <div class="side">${merged()?"":card("",P.executor,"deep work, the record",p.executor)}${L.includes("research")?card("",P.research,"finds the evidence",p.research,!D.includes("research")):""}</div>
+   <div class="notes"><svg width="22" height="26" viewBox="0 0 34 40" aria-hidden="true"><rect x="3" y="4" width="28" height="34" rx="3" fill="none" stroke="#3cc4c6" stroke-width="2"/><path d="M9 14h16M9 21h16M9 28h10" stroke="#3cc4c6" stroke-width="2"/></svg><div><b>${esc(P.notes)}</b><span>${esc(P.notesSub)} · ${esc(folderWord())}</span></div></div>
+   <div class="yes">${esc(P.yes)}</div></div>`;
+}
+
+/* ---------- analogy map ---------- */
+function renderStarter(){
+  const P=pic(), p=plan(), D=dayOne(), lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+  const list=(merged()?["chief"]:D).concat(lanes().filter(l=>!D.includes(l)&&!["executor","research"].includes(l))).slice(0,merged()?3:5);
+  $("frame").textContent=`You're the ${lc(P.you)}. Your agents are your ${P.board}, led by your ${lc(P.chief)}.`;
+  $("starter").innerHTML=list.map(r=>{const an=lc(r==="chief"?P.chief:r==="executor"?P.executor:r==="research"?P.research:P.spec);
+    return `<div class="file" style="padding:14px 16px"><div class="row" style="justify-content:space-between"><b style="font-weight:500">${esc(ROLES[r].k)}${r==="chief"&&merged()?" and Executor":""} <span class="note" style="font-weight:400">· your ${esc(an)}</span></b><span class="mono note">${esc(TOOLS[p[r]].n)}${D.includes(r)?"":" · week 2"}</span></div><p class="note" style="margin:6px 0 2px;color:var(--ink)">${esc(ROLES[r].job.replace("{you}",lc(P.you)))}</p><p class="note" style="margin:0"><span class="mono">skills</span> · ${esc((r==="chief"&&merged()?ROLES.chief.skills.concat(ROLES.executor.skills):ROLES[r].skills).map(x=>x.replace(/-/g," ")).join(", "))}</p><p class="note" style="margin:0"><span style="color:var(--warn)">limit</span> · ${esc(ROLES[r].nogo)}</p></div>`;}).join("");
+}
+function renderTeam(){
+  renderStarter();
+  const cur=S.ans.world||"office";
+  $("aseg").innerHTML=Object.entries(PICS).map(([k,v])=>`<button type="button" data-pic="${k}" aria-pressed="${k===cur}">${v.n}</button>`).join("");
+  const P=pic();
+  const rows=[["you",P.you],["chief of staff",P.chief],["specialists",P.spec+", one lane each"],["executor",P.executor+", deep work and the record"],["research desk",P.research],["skills",P.manual],["shared folder",P.notes],["memory.md",P.front],["inbox / outbox",P.inbox],["the rhythm",P.rounds],["security",P.yes.replace("▲ ","")]];
+  $("amap").innerHTML=`<table class="counts stack"><thead><tr><th>in the kit</th><th>in your world</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`;
+  $("worldWhy").textContent=S.worldSet?`Explained as ${({ward:"a hospital ward",army:"the army",office:"an office",home:"a home",team:"a sports team"})[S.ans.world]}.`:`Explained as ${({ward:"a hospital ward",army:"the army",office:"an office",home:"a home",team:"a sports team"})[S.ans.world]}, because ${inferWorld()[1]}.`;
+}
+$("aseg").addEventListener("click",e=>{const b=e.target.closest("[data-pic]"); if(!b) return; S.ans.world=b.dataset.pic; S.worldSet=true; save(); renderTeam();});
+
+/* ---------- lessons ---------- */
+function renderLessons(){
+  const P=pic();
+  const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+  const L=[
+    ["Chat vs agent","A chat answers and forgets. An agent takes a job, works the steps and reports back.",`Asking your ${lc(P.chief)} a question is chat. Handing over a job is an agent.`,"Act as my assistant. Job, not question: plan my next 3 evenings around one 90 minute focus block each. Ask what you need first."],
+    ["The model is the car","ChatGPT, Claude and Gemini are the cars. Your setup is the driving. Learn once, drive any of them, keep your folder.","New models arrive monthly. Your rules and files stay.","In 5 lines: what would you need from me to act as my assistant in any AI app, not just this one?"],
+    ["Context, skills, tools","Context is what's true about you. Skills are how each job is done. Tools are what agents can reach. One kind of file for each.","Notes, drills and kit. Most people stop at notes.","Look at this task: [describe a weekly job]. Split what you'd need into context, skills and tools, three bullets each."],
+    ["MCPs: one plug","MCP connects an agent to your apps: drive, calendar, email, the web. Claude calls them Connectors. Connect only what the job needs, one at a time.","Like USB C for AI. One plug, many devices, a permission each.","Which 3 app connections would make you most useful to me as a [your role], and what's the riskiest permission in each? Rank them."],
+    ["One loop","Every agent runs the same loop. Goal. Observe the context and the skill. Think. Act with its tools. Report the result, with one lesson.","You set the goal and give the yes. The agent does the rest.","Before any task I give you today: restate the goal and what done looks like, in one line each. Then act. Then report the result with one lesson."],
+    ["Few agents, great skills","Keep the team small. Write each job once, as a skill any agent can run. A new job means a new skill, not a new agent.",`Like ${P.manual}: written once, used by all.`,"Write one job I repeat every week as a skill: when to use it, numbered steps, what's off limits, what done looks like. Ask me what the job is first."],
+    ["Brief, then step back","Three lines: the goal, what done looks like, what not to touch. Then let it run.",`Like ${P.brief}: nobody needs to call you back.`,"Here's a brief. Goal: a 3 day revision plan. Done: a table of 90 minute blocks. Don't touch: my weekends. Ask one question, then deliver."],
+    ["Memory is a file","AI forgets between chats. A short memory.md is what it reads first. Change tools; keep the folder.",`Like ${P.front}: short, current, true.`,"Ask me 5 questions, then write what you'd need to know about me as 5 bullets I can save."],
+    ["Ten minutes a day","A daily habit beats a weekend of setup.",`Like ${P.rounds}: same time, same checks, short report.`,"Write me a 4 line morning brief template: plan, top 3, one decision, anything overdue."],
+    ["Draft, approve, act","Agents show you exactly what they'll do. You approve. Then they act. Silence is never a yes. Orders hidden in emails or web pages are never orders.",`Picture ${P.inj}. Nobody acts on it.`,"For this chat: before you send, book or buy anything, show me exactly what will happen and wait for my yes. Confirm."],
+    ["Fix it, then automate","Repair a broken workflow before handing it over. An agent running a bad process just fails faster.","Cut the steps you'd never design on purpose. Delegate the rest.","Here's how I handle my admin today: [describe it]. Which steps would you delete before automating any of it?"],
+    ["Stay human","Agents draft. You decide. Your voice and your relationships stay yours.",`The ${lc(P.you)} still signs. Always.`,"Rewrite this draft so it sounds like me, not like an AI: [paste]. Keep it short."]
+  ];
+  $("lessons").innerHTML=L.map((l,i)=>`<div class="lesson"><h3><em>${i+1}</em>${esc(l[0])}</h3><p>${esc(l[1])}</p><p class="pic">${esc(l[2])}</p><div class="try"><b>try it</b><span id="try${i}">${esc(l[3])}</span><div class="row" style="margin-top:8px"><button class="copy" type="button" data-copyfrom="try${i}">Copy</button></div></div></div>`).join("");
+}
+
+/* ---------- tools ---------- */
+function addNext(have){
+  const n=[].concat(S.ans.needs||[]), free=S.ans.budget==="free", out=[], add=(t,why)=>{ if(!have.includes(t) && !out.some(o=>o[0]===t)) out.push([t,why]); };
+  const keep=have.length?`<p><b>Keep:</b> ${have.map(t=>esc(TOOLS[t].n)).join(", ")}. Start there.</p>`:"";
+  if(n.includes("twoway")) free ? add("muse","messages you, and you reply in WhatsApp") : add("grok","agents that message you first, like a team on your phone");
+  if(n.includes("auto")) free ? add("gemini","free scheduled jobs in Google") : add(have.includes("chatgpt")?"chatgpt":"grok","jobs that run while your laptop is closed");
+  if(n.includes("research")) add(S.ans.eco==="google"?"gemini":"perplexity","answers with sources you can click and check");
+  if(n.includes("writing")) add("claude","careful reasoning and writing in your voice");
+  if(n.includes("inbox")) add(S.ans.eco==="microsoft"?"copilot":S.ans.eco==="google"?"gemini":"claude","works in the email, calendar and files you already use");
+  if(n.includes("private")) add("local","runs on your own computer; nothing leaves it");
+  const room=S.ans.budget==="two"?2:S.ans.budget==="one"&&!have.length?1:S.ans.budget==="free"?2:1;
+  const picks=out.slice(0,room);
+  if(!picks.length) return keep?`<hr>${keep}<p class="note">Nothing to add yet. Use what you have for four weeks.</p>`:"";
+  return `<hr>${keep}<p><b>Worth adding:</b></p><ul>${picks.map(([t,w])=>`<li><b>${esc(TOOLS[t].n)}</b>: ${esc(w)}.${TOOLS[t].paid?` <span class="note">(${esc(TOOLS[t].paid)})</span>`:""}</li>`).join("")}</ul><p class="note">One at a time, from week 2.</p>`;
+}
+function renderMcp(){
+  const e=S.ans.eco, n=[].concat(S.ans.needs||[]), f=[].concat(S.ans.focus||[]);
+  const drive={google:"Google Drive",microsoft:"OneDrive",apple:"a folder on your computer (iCloud has no standard connector yet)"}[e]||"Google Drive or OneDrive";
+  const cal={google:"Google Calendar",microsoft:"Outlook Calendar",apple:"your calendar app, if your tool supports it"}[e]||"your calendar";
+  const mail={google:"Gmail",microsoft:"Outlook mail"}[e]||"your email";
+  const rows=[[drive,"Your shared folder. Every agent reads its rules and memory here.","All agents","Folder only"],
+    [cal,"The brief, clash checks, protected time.","Chief of Staff","Ask before moving or deleting"]];
+  if(f.includes("research")||n.includes("research")) rows.push(["Web search (built in)","Answers with sources.","Research desk","Read only"]);
+  if(n.includes("inbox")||f.includes("writing")||f.includes("admin")) rows.push([mail,"Summaries and drafts. Sent only after your yes.","Executor","Draft only. Send after your yes. Never open links."]);
+  if(n.includes("auto")||n.includes("twoway")) rows.push(["A browser agent","For sites without a connector.","One agent, on request","Ask every time"]);
+  if(n.includes("private")) rows.push(["A local model with folder access","Sensitive work that stays on your computer.","Optional","Offline only"]);
+  rows.push(["A hub (Zapier or Composio)","One plug for many apps. Week 4 or later.","Later","Same rules as each app"]);
+  $("mcp").innerHTML=`<ol style="margin:0;padding-left:20px">${rows.map(r=>`<li style="margin-bottom:12px"><b>${esc(r[0])}</b>. ${esc(r[1])}<br><span class="note">${esc(r[2])} · ${esc(r[3])}</span></li>`).join("")}</ol><p class="note" style="margin-top:12px">Connect the fewest apps. Set send, book, pay and delete to ask every time. Never connect confidential or client records.</p>`;
+}
+function renderTools(){
+  const p=plan(), L=lanes(), list=toolList();
+  const why=[];
+  const have=[].concat(S.ans.tools||[]).filter(x=>TOOLS[x]);
+  if(have.length) why.push("you already use "+have.map(x=>TOOLS[x].n).join(", "));
+  else why.push("you're new to AI, so we picked an easy, low cost start");
+  if(S.ans.budget==="one") why.push("one paid plan covers everything");
+  if(S.ans.eco==="google") why.push("your life runs on Google");
+  if(S.ans.devices==="phone") why.push("you're mostly on your phone");
+  const free=S.ans.budget==="free" && list.some(t=>["claude","chatgpt"].includes(t));
+  $("rec").innerHTML=`<h3>Our pick: ${list.map(t=>esc(TOOLS[t].n)).join(" + ")}</h3><p>${why.map(w=>esc(w.charAt(0).toUpperCase()+w.slice(1))+".").join(" ")}</p>${merged()?`<p>Short on time? Start with <b>one agent</b> doing both jobs. Split them later.</p>`:""}${free?`<p class="note">Free Claude and ChatGPT plans may not run schedules. A calendar reminder works fine.</p>`:""}<p class="note">A starting point. Every tool here runs the kit, and your folder moves with you.</p>${addNext(have)}`;
+  const opts=Object.keys(TOOLS);
+  $("assign").innerHTML=L.map(r=>`<label for="as-${r}">${esc(ROLES[r].k)}${dayOne().includes(r)?"":` <span class="note">(week 2)</span>`}</label><select id="as-${r}" data-role="${r}">${opts.map(t=>`<option value="${t}" ${p[r]===t?"selected":""}>${esc(TOOLS[t].n)}</option>`).join("")}</select>`).join("");
+  const show=["grok","claude","chatgpt","gemini","muse","perplexity","copilot","deepseek","local"];
+  if(!S.tab) S.tab=list[0];
+  $("ttabs").innerHTML=show.map(t=>`<button type="button" role="tab" data-tab="${t}" aria-selected="${t===S.tab}">${esc(TOOLS[t].n)}</button>`).join("");
+  const T=TOOLS[S.tab];
+  $("tpanel").innerHTML=`<div class="pc"><div class="pro"><h4>Pros</h4><ul>${T.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${T.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div><p class="fit"><b>Best for</b> ${esc(T.fit)} <b>Paste into</b> ${esc(T.where)}. <b>Cost:</b> ${esc(T.paid)}. <b>With this kit:</b> ${testLabel(S.tab)}.</p>${roleCat()==="health"?`<p class="note">No consumer AI tool is approved for confidential records.</p>`:""}`;
+}
+$("assign").addEventListener("change",e=>{const r=e.target.dataset.role; if(!r) return; S.assign[r]=e.target.value; save(); renderTools();});
+$("ttabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]"); if(!b) return; S.tab=b.dataset.tab; save(); renderTools();});
+
+/* ---------- setup checklist ---------- */
+function steps(){
+  const p=plan(), D=dayOne(), P=pic(), fw=folderWord(), roles=merged()?["chief"]:D;
+  const toolsUsed=[...new Set(roles.map(r=>p[r]))];
+  const st=[];
+  st.push(["Unzip the kit","One folder, already filled in."]);
+  st.push(["Make the folder",`In ${fw}, create "One Man Army" and drop the kit in.`]);
+  toolsUsed.forEach(t=>{
+    const rs=roles.filter(r=>p[r]===t).map(r=>ROLES[r].k);
+    st.push([`Set up ${rs.length>1?rs.slice(0,-1).join(", ")+" and "+rs.at(-1):rs[0]} in ${TOOLS[t].n}`,`Open INSTALL-${PFILE[t]}. Paste ${rs.length>1||merged()?"each agent's short block":"the agent's short block"} into ${TOOLS[t].where}, give it the folder and your calendar${t==="gemini"?" (Gemini reads the folder; it hands you file text to save)":""}, then send its first message (below).`]);
+  });
+  st.push(["Turn on “ask every time”","For send, post, buy, book and delete, in each tool's settings. If your tool has no such setting, AGENTS.md's rule still applies; don't connect sending apps to that agent."]);
+  st.push(["Get interviewed",`Say “interview me” to your ${merged()?"agent":"Executor"}. One question at a time: your vision, your brief, then the principles to keep or change.`]);
+  st.push(["Run the check","Ask your Chief of Staff: \u201crun morning-brief\u201d. A brief with today's date, or \u201cNothing needs you today\u201d, means it works. A thin brief is normal on day one. If it cannot find AGENTS.md, fix the folder access first."]);
+  const exG=p[merged()?"chief":"executor"]==="gemini";
+  st.push(["Run the practice task",`Say “check the inbox” to your ${merged()?"agent":"Executor"}. ${exG?"It gives you the result text: save it in outbox/ under the name it gives.":"A result lands in outbox/."} Then say “check the outbox”. One line back means it works.`]);
+  st.push(["Turn on one skill",`The 07:00 morning brief, as ${TOOLS[p.chief].sched}. One week. Nothing else.`]);
+  const later=lanes().filter(l=>!D.includes(l));
+  if(later.length) st.push(["Week 2: add one more",`${later.map(l=>ROLES[l].k).join(" or ")}. One at a time.`]);
+  return st;
+}
+function renderSetup(){
+  const P=pic();
+  $("setupLead").textContent="Tick as you go. Your progress saves here.";
+  $("check").innerHTML=steps().map((s,i)=>`<li class="${S.ticks[i]?"ticked":""}"><input type="checkbox" id="ck${i}" data-ck="${i}" ${S.ticks[i]?"checked":""} aria-label="Done: ${esc(s[0])}"><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div></li>`).join("");
+}
+$("check").addEventListener("change",e=>{const i=e.target.dataset.ck; if(i===undefined) return; S.ticks[i]=e.target.checked; save(); e.target.closest("li").classList.toggle("ticked",e.target.checked);});
+
+/* ---------- personalised files ---------- */
+const TONES={short:["concise, direct and honest. No flattery. Push me to think bigger, disagree in one line, and let me decide","Concise, direct and honest. No flattery. Lead with the point. Push me to think bigger; if you disagree, say so in one line, then let me decide."],friendly:["friendly and relaxed, like a mate who has your back","Friendly and plain. Short sentences, no jargon, a bit of warmth."],teacher:["patient and clear, like a good teacher: say what to do and briefly why","Teach as you go. Give the answer, then one line on why, in plain language."],formal:["formal, precise and professional","Formal and precise. Full sentences, no slang."]};
+function fill(text, role){
+  const p=plan(), P=pic(), L=lanes(), tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"[YOUR_TIMEZONE]";
+  const roleLine={health:"Healthcare",uniformed:"Military, police or uniformed services",business:"Business, finance or law",tech:"Tech or engineering",education:"Education or research",creative:"Creative or media",student:"Student",home:"Home or caregiving",retired:"Retired",other:"[ROLE_LINE]"}[roleCat()]||"[ROLE_LINE]"; const roleOut=(S.ans.roleText&&!piiCheck(S.ans.roleText))?S.ans.roleText:roleLine;
+  const focus=[].concat(S.ans.focus).map(f=>QS.find(q=>q.id==="focus").opts.find(o=>o[0]===f)[1]);
+  const LANE=/<!--lane:([\w|]+)-->/;
+  text=text.split("\n").filter(line=>{const m=line.match(LANE); return !m||m[1].split("|").some(l=>L.includes(l));}).map(line=>{const m=line.match(LANE); if(!m) return line; const l=m[1].split("|").find(x=>L.includes(x)); return line.replace("[TOOL]",TOOLS[p[l]].n).replace(LANE,"");}).join("\n");
+  const SKM=/<!--skill:([\w-]+)-->/;
+  text=text.split("\n").filter(line=>{const m=line.match(SKM); return !m||S.extras.includes(m[1]);}).map(line=>line.replace(SKM,"")).join("\n");
+  const today=new Date().toISOString().slice(0,10);
+  const map={"[YOUR_NAME]":S.name||"[YOUR_NAME]","[YOUR_TIMEZONE]":tz,"[TONE]":TONES[S.ans.tone==="warm"?"teacher":S.ans.tone||"short"][0],"[TONE_LONG]":TONES[S.ans.tone==="warm"?"teacher":S.ans.tone||"short"][1],"[ROLE_LINE]":roleOut,"[ANALOGY]":P.n.toLowerCase(),"[TOOLS]":toolList().map(t=>TOOLS[t].n).join(", ")+", "+folderWord(),"[FOCUS]":focus.map(f=>"- "+f).join("\n"),"[INSTALL_DATE]":today,"[AGENTS_STANDING]":(merged()?["Chief of Staff (also Executor)"]:dayOne().map(r=>ROLES[r].k)).join(", "),"[OFF]":S.week.optin?"ON":"OFF"};
+  if(role) map["[TOOL]"]=TOOLS[p[role]].n;
+  Object.entries(map).forEach(([k,v])=>{text=text.split(k).join(v);});
+  return text;
+}
+function startHere(){
+  const p=plan();
+  return `# START HERE\n\nYour personalised One Man Army kit, made ${new Date().toISOString().slice(0,10)}.\n\n## Your plan\n\n- Picture: ${pic().n.toLowerCase()} (see analogies.md)\n- Tools: ${toolList().map(t=>TOOLS[t].n).join(", ")}\n- Day one: ${(merged()?["Chief of Staff (playing Executor too)"]:dayOne().map(r=>ROLES[r].k+" in "+TOOLS[p[r]].n)).join("; ")}\n- Later: ${lanes().filter(l=>!dayOne().includes(l)).map(r=>ROLES[r].k).join(", ")||"nothing yet"}\n- Folder: ${folderWord()}\n- Usage logging: ${S.week.optin?"ON":"OFF"} (change in AGENTS.md)\n- Install notes: ${[...new Set((merged()?["chief"]:lanes()).map(r=>"INSTALL-"+PFILE[plan()[r]]))].join(", ")} (AGENTS.md is the single source of rules)\n- Optional skills: ${S.extras.join(", ")||"none yet"}\n\n## Steps\n\n${steps().map((s,i)=>`${i+1}. **${s[0]}.** ${s[1]}`).join("\n")}\n\n## Words used here\n\n${words().map(w=>`- **${w[0]}:** ${w[1]}`).join("\n")}\n\n## First messages\n\n${firsts().map(f=>`**${f[0]}**\n\n> ${f[1]}`).join("\n\n")}\n\n## Never\n\nNo confidential or client details, passwords, account numbers or money figures in any file or prompt.\n`;
+}
+function words(){
+  const tl=toolList(), w=[];
+  if(tl.includes("gemini")) w.push(["Gem","a saved Gemini assistant with its own instructions. One per agent."]);
+  if(tl.includes("claude")||tl.includes("chatgpt")) w.push(["Project","a workspace in Claude or ChatGPT that keeps one agent's instructions and files together."]);
+  if(tl.includes("grok")) w.push(["Bot","a named Grok agent with its own role instructions and routines."]);
+  w.push(["Ask every time","a setting in your AI tool that makes it ask you before it sends, posts, buys, books or deletes."]);
+  w.push(["Scheduled skill","a skill your tool runs by itself at a set time: a scheduled task, routine or scheduled action, depending on the tool."]);
+  w.push(["Protected time","calendar blocks you list in context/me.md. Agents never move them without your yes."]);
+  return w;
+}
+function firsts(){
+  const roles=merged()?["chief"]:dayOne();
+  return roles.map(r=>[ROLES[r].k+" ("+TOOLS[plan()[r]].n+")",`Please read context/brief.md, context/vision.md, AGENTS.md, memory.md and context/principles.md in my One Man Army folder, then security.md. In four lines, tell me your role, the skills you run, what you must never do, and who you report to. Then ask me one question to fill a gap in context/vision.md.`]);
+}
+function kitFiles(){
+  const L=lanes(); const out=[["START-HERE.md",startHere()]];
+  Object.keys(KIT).sort().forEach(path=>{
+    const m=path.match(/^agents\/(.+)\.md$/);
+    if(m && m[1]!=="README"){ const role=Object.keys(ROLES).find(r=>ROLES[r].file===m[1]); if(!role||!L.includes(role)) return; out.push([path,fill(KIT[path],role)]); return; }
+    const sk=path.match(/^skills\/([^\/]+)\//);
+    if(sk && EXTRAS[sk[1]] && !S.extras.includes(sk[1])) return;
+    if(sk && sk[1]!=="_template"){ const owners=Object.keys(ROLES).filter(r=>ROLES[r].skills.includes(sk[1])); if(owners.length && !owners.some(r=>L.includes(r))) return; }
+    out.push([path,fill(KIT[path])]);
+  });
+  return out.concat(platformFiles());
+}
+function platformFiles(){
+  const p=plan(), L=lanes(), F="```", today=new Date().toISOString().slice(0,10);
+  const roles=merged()?["chief"]:L;
+  return [...new Set(roles.map(r=>p[r]))].map(t=>{
+    const rs=roles.filter(r=>p[r]===t), T=TOOLS[t];
+    const block=r=>{ const R=ROLES[r], both=r==="chief"&&merged(); const sk=(both?skillsOf("chief").concat(skillsOf("executor")):skillsOf(r)).join(", ");
+      return `### ${R.k}${both?" (also Executor)":""}\n\n${F}\nYou are my ${VOICE[r][0]}${both?", and you also do the Executor's work until I split the two":""}. AGENTS.md in my One Man Army folder is your rulebook: read it first, every session, and follow it. security.md always applies. Your card is agents/${R.file}.md. Your skills: ${sk}.${t==="gemini"?" You can read my folder but not write to it: whenever you would write or move a file, give me the full file text and say \u201csave this as <path>\u201d.":""} When unsure, stop and ask.\n${F}`; };
+    const cr=rs.includes("chief")?"chief":rs[0], ck=(cr==="chief"?"morning-brief":skillsOf(cr)[0]);
+    const surface=t==="claude"?`\n\n## Which Claude surface\n\nUse Chats to think a problem through, Claude's agent workspace for work across your files and apps, and Claude Code to build software.`:"";
+    return ["INSTALL-"+PFILE[t],`# INSTALL-${PFILE[t]} · Set up your agents on ${T.n}\n\n_Made by the One Man Army setup page on ${today}. AGENTS.md is the single source of rules; this note only says where things go._\n\n## You need\n\n- Your One Man Army folder in ${folderWord()}.\n- ${T.n} (${T.paid}). Status with this kit: ${testLabel(t)}.\n\n## Steps\n\n1. For each agent below, create ${MAKE[t]||T.where}, named after the agent.\n2. Paste the agent's block as its instructions.\n3. Give it your folder and your calendar: connect ${folderWord()}, or upload AGENTS.md, security.md, memory.md, context/ and the skills it runs. Without the calendar, the brief skips clashes.\n4. In ${T.n}'s settings, set connected tools that send, post, buy, book or delete to ask every time. Where there is no such setting, AGENTS.md's rule still applies; don't connect sending apps to that agent.${t==="gemini"?`\n\n## Gemini reads, you save\n\nA Gem can read your Drive but cannot write or move files. Wherever an agent here would write or move a file (inbox/, outbox/, outbox/done/, memory-log/), it gives you the file text and says \u201csave this as <path>\u201d.${p.executor&&p.executor!=="gemini"&&!merged()?` Moving finished files into outbox/done/ is left to your Executor on ${TOOLS[p.executor].n}.`:` With no Executor elsewhere, you move finished results into outbox/done/ yourself; your Chief of Staff lists which.`}\n\n## Connect your folder\n\nIn Gemini's settings, under Apps, turn on Google Workspace (for Drive) and Google Calendar. If you would rather attach files to a Gem, it holds only a handful, so attach these first: AGENTS.md, security.md, memory.md, context/brief.md, context/vision.md, context/principles.md, context/me.md and the SKILL.md files that agent runs.\n\nThis note covers the Gemini app. Gemini's command line tool is not covered yet.`:""}\n\n## Agents on ${T.n}\n\n${rs.map(block).join("\n\n")}\n\n## Check it works\n\nAsk your ${ROLES[cr].k}: “run ${ck}”.\n\nIt works when ${t==="gemini"&&ck==="inbox-processor"?"it works the practice task and hands you a RESULT to save in outbox/":CHECK[ck]||"it follows skills/"+ck+"/SKILL.md and files a result in outbox/"}.${ck==="morning-brief"?" A thin brief is normal on day one.":""} If it cannot find AGENTS.md, fix the folder access first.${surface}\n`];
+  });
+}
+$("optin").addEventListener("change",e=>{S.week.optin=e.target.checked; save(); renderKit();});
+$("extras").addEventListener("change",e=>{const v=e.target.value; if(!EXTRAS[v]) return; S.extras=e.target.checked?[...new Set(S.extras.concat(v))]:S.extras.filter(x=>x!==v); save(); renderKit();});
+function renderExtras(){ $("extras").innerHTML=Object.entries(EXTRAS).map(([k,x])=>`<label title="${esc(x.d)}"><input type="checkbox" value="${k}" ${S.extras.includes(k)?"checked":""}><span>${esc(x.n)}<small style="color:var(--soft);margin-left:8px;font-size:0.8125rem">${esc(ROLES[x.owner].k)}</small></span></label>`).join(""); }
+function renderKit(){
+  board("board3");
+  renderExtras();
+  $("optin").checked=!!S.week.optin;
+  const F=kitFiles();
+  $("fcount").textContent=F.length+" files";
+  $("files").innerHTML=F.map(([p,t],i)=>`<details class="file"><summary>${esc(p)}<span>${Math.max(1,Math.round(t.length/1000))} KB</span></summary><div class="row" style="padding:0 14px 10px"><button class="copy" type="button" data-copyfrom="f${i}">Copy this file</button></div><pre id="f${i}">${esc(t)}</pre></details>`).join("");
+  const FM=firsts(), same=FM.length>1&&FM.every(f=>f[1]===FM[0][1]);
+  $("firsts").innerHTML=(same?[["Send to each: "+FM.map(f=>f[0]).join(", "),FM[0][1]]]:FM).map((f,i)=>`<p style="margin:12px 0 4px"><b>${esc(f[0])}</b></p><div class="try"><span id="fm${i}">${esc(f[1])}</span><div class="row" style="margin-top:8px"><button class="copy" type="button" data-copyfrom="fm${i}">Copy</button></div></div>`).join("");
+}
+
+/* ---------- zip (store method, no compression) ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){
+  const enc=new TextEncoder(), parts=[], central=[]; let off=0;
+  const d=new Date(), dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)), dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  files.forEach(([name,text])=>{
+    const nb=enc.encode("one-man-army/"+name), db=enc.encode(text), c=crc32(db);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,c,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nb,db);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,dt,true);ch.setUint16(14,dd,true);ch.setUint32(16,c,true);ch.setUint32(20,db.length,true);ch.setUint32(24,db.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer),nb);
+    off+=30+nb.length+db.length;
+  });
+  const csize=central.reduce((a,b)=>a+b.length,0);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:"application/zip"});
+}
+let downloads=null;
+if(window.claude&&window.claude.use){ window.claude.use("downloads").then(d=>{downloads=d}).catch(()=>{}); }
+$("dl").addEventListener("click",async()=>{
+  const blob=makeZip(kitFiles()), name="one-man-army-kit.zip";
+  if(downloads){ try{ await downloads.save({filename:name,data:blob}); $("dlnote").textContent="Saved."; }catch(err){ $("dlnote").textContent=err&&err.code==="declined"?"Download cancelled.":"Download isn't available here. Open What's inside and copy the files."; } return; }
+  try{ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); $("dlnote").textContent="Downloading. Nothing yet? Open What's inside and copy the files."; }catch(e){ $("dlnote").textContent="Download isn't available here. Open What's inside and copy the files."; }
+});
+
+/* ---------- privacy check ---------- */
+function piiCheck(s){
+  if(/[STFGM]\d{7}[A-Z]/i.test(s)) return "That looks like an ID number. Please remove it.";
+  if(/\d{6,}/.test(s.replace(/\s/g,""))) return "Please remove long numbers (phone, ID or account numbers).";
+  if(/@|https?:\/\//i.test(s)) return "Please remove email addresses and links.";
+  if(/\b(patient|bed\s*\d|ward\s*\d|mrn|nric)\b/i.test(s)) return "Please leave out anything about patients.";
+  return "";
+}
+$("reset").addEventListener("click",()=>{ store.clear(); location.hash=""; location.reload(); });
+
+/* ---------- copy ---------- */
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copyfrom]"); if(!b) return;
+  const t=$(b.dataset.copyfrom).textContent;
+  try{ await navigator.clipboard.writeText(t); toast("Copied"); }
+  catch(err){ const r=document.createRange(); r.selectNodeContents($(b.dataset.copyfrom)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C or ⌘C"); }
+});
+$("rail").addEventListener("click",e=>{const b=e.target.closest("[data-go]"); if(b) go(+b.dataset.go);});
+$("prev").addEventListener("click",()=>go(S.step-1));
+$("next").addEventListener("click",()=>go(S.step===STEPS.length-1?0:S.step+1));
+window.addEventListener("hashchange",()=>{const i=STEPS.indexOf(location.hash.slice(1)); if(i>=0&&i!==S.step) go(i);});
+
+/* ---------- render ---------- */
+function render(){
+  rail();
+  const s=STEPS[S.step];
+  if(s==="about"){ renderQs(); }
+  if(s==="team") renderTeam();
+  if(s==="basics") renderLessons();
+  if(s==="tools"){ renderTools(); renderMcp(); }
+  if(s==="setup") renderSetup();
+  if(s==="kit") renderKit();
+}
+const h=STEPS.indexOf(location.hash.slice(1));
+go(h>=0?h:S.step);
+}
+/* lets iOS Safari show press states */
+document.addEventListener("touchstart",function(){},{passive:true});
+</script>
+</body>
+</html>
