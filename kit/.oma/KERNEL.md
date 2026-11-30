@@ -48,10 +48,10 @@ Start at the lowest tier that can do the job. Escalate only on failure or real a
 | `user/state.yaml` | User and agents | Dates, anchors, counts, open items. The one source of truth |
 | `user/skills/` | User | Your own skills; override core ones by name |
 | `user/ref/` | User | Context files, loaded only on demand |
-| `inbox/QUEUE.md` | Everyone | Tasks and `Sync state: <fact>` lines waiting for the builder |
+| `inbox/QUEUE.md` | Everyone | Tasks and `Sync state: <fact> (<date>)` lines for the builder |
 | `logs/runs.jsonl` | Scripts | One line per run |
 
 ## Sync rule
-Agents that cannot write `user/state.yaml` append `Sync state: <fact>` to `inbox/QUEUE.md`. The builder folds each line into `state.yaml` and clears it.
+Agents that cannot write `user/state.yaml` append `Sync state: <fact> (<date>)` to `inbox/QUEUE.md`. The builder folds each line into `state.yaml` and clears it. A shared copy may keep `user/` files at the folder root; skills accept both.
 
 Works on any one AI tool, free or paid, with no connectors on day one.

@@ -7,7 +7,7 @@ owner: Chief of Staff
 # Morning brief
 
 ## Load
-`user/state.yaml` (anchors, dates, open items). The calendar if connected.
+`user/state.yaml` (or `state.yaml` at the folder root): anchors, dates, open items. The calendar if connected.
 
 ## Steps
 1. Decisions waiting: each `needs-approval` item, one line with the yes or no needed. More than one: give the count, ask only the first.

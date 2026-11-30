@@ -7,10 +7,10 @@ owner: Chief of Staff
 # Deep work
 
 ## Load
-`user/state.yaml` (goal, sprint blocks, open items).
+`user/state.yaml` (or `state.yaml` at the folder root): goal, sprint blocks, open items.
 
 ## Steps
-1. Name the block's one outcome, tied to the 90 day goal. If none fits, pick the open item closest to the goal.
+1. Name the block's one outcome, tied to the current goal in `state.yaml`. If none fits, pick the open item closest to the goal.
 2. Split it into at most three steps that fit the block length.
 3. List what to ignore during the block (messages, other open items).
 4. At the end: what got done, what moved to next block, one line for `state.yaml` if a count changed.
