@@ -1,6 +1,6 @@
 ---
 name: deep-work
-description: Plan and guard one focused block on the goal: one outcome, no context switching. Use at the start of a sprint or focus block.
+description: Plan and guard one focus block on the goal: one outcome, no switching. Use when a sprint block starts.
 owner: Chief of Staff
 ---
 

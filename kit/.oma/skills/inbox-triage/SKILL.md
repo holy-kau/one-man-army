@@ -1,6 +1,6 @@
 ---
 name: inbox-triage
-description: Work through inbox/QUEUE.md and inbox/ tasks: check spec, do or route, file a result. Use when asked to "check the inbox".
+description: Work inbox/QUEUE.md and inbox tasks: check spec, do or route, file a result. Use for "check the inbox".
 owner: Executor
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: safety-gate
-description: Check any action before it happens: is it reversible, approved and free of private data? Use before send, post, pay, book, publish or delete.
+description: Check an action first: reversible, approved, no private data. Use before send, post, pay, book, publish or delete.
 owner: Everyone
 ---
 

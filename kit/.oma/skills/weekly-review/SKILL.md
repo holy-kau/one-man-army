@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Weekly review against the 90 day goal: counts, what worked, one cut, top 3 for next week. Use once a week or when asked.
+description: Weekly review against the goal: counts, what worked, one cut, next week's top 3.
 owner: Chief of Staff
 ---
 
