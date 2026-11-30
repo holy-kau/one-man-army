@@ -55,7 +55,7 @@ if [ -n "$PACK" ]; then
 else
   if [ -n "$TAG" ]; then
     [ -n "$REPO" ] || { say "error: --tag needs --repo"; exit 2; }
-    TMP="$(mktemp -d)"; git -C "$REPO" archive "$TAG" kit/.oma | tar -x -C "$TMP"; SRC="$TMP/kit"
+    TMP="$(mktemp -d)"; git -C "$REPO" archive "$TAG" kit/.oma kit/user | tar -x -C "$TMP"; SRC="$TMP/kit"
   fi
   [ -n "$SRC" ] || { say "error: give a release folder, --tag or --pack"; exit 2; }
   if [ -f "$SRC/.oma/KERNEL.md" ]; then NEW="$SRC/.oma"; elif [ -f "$SRC/KERNEL.md" ]; then NEW="$SRC"; else say "error: no KERNEL.md in $SRC"; exit 2; fi
