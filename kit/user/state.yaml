@@ -1,0 +1,12 @@
+# user/state.yaml · the one source of truth for dates, anchors, counts and open items.
+# Agents that cannot write here append "Sync state: <fact>" to inbox/QUEUE.md instead.
+updated: ask later
+goal:
+  what: ask later
+  measure: ask later
+  due: ask later
+anchors: []                # fixed blocks agents protect, e.g. "Mon to Fri 22:00 to 06:00 sleep"
+sprint_blocks: []          # time given to the goal
+dates: []                  # - {date: YYYY-MM-DD, what: ...}
+counts: {}                 # the numbers the weekly review tracks; start at zero
+open_items: []

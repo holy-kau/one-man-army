@@ -1,6 +1,14 @@
 # One Man Army
 
-_Kit v2. Few agents, great skills. Your agents draft, you approve, they act._
+_Kit v3. Few agents, great skills. Your agents draft, you approve, they act._
+
+## New in v3: the kernel and your overlay
+- **`.oma/`** is the fixed kernel: `KERNEL.md` (one loop, the approval rails, token rules, model tiers), five core skills and two scripts. Updates replace it.
+- **`user/`** is yours: `profile.yaml`, `state.yaml`, your own skills and reference files. Updates never touch it.
+- **Fastest start:** paste `.oma/INSTALL-PROMPT.md` into any one AI tool, free or paid. Five questions, two files, under 15 minutes. No connectors needed.
+- **Update later:** `bash .oma/scripts/oma-update.sh <new-release> --dry-run`, then run it without `--dry-run`.
+
+The rest of this folder is the full v2 team kit. It still works, and the setup page still builds it for you.
 
 You did not build a career to chase reminders, juggle schedules and rewrite the same email three times. Yet that is where the evenings go.
 

@@ -2,6 +2,20 @@
 
 Every change to the One Man Army kit and its setup page, newest first.
 
+## v3.0.0 · 1 Dec 2026 (local branch, not released)
+
+**A kernel you never edit, an overlay you own.** One Man Army now works out of the box on any one AI tool, free or paid, with no connectors on day one.
+
+- **`.oma/` kernel.** `KERNEL.md` holds the loop (Goal, Observe, Think, Act, Verify), the approval rails, token economy rules and model tier routing in under 60 lines.
+- **Five core skills.** `morning-brief`, `inbox-triage`, `deep-work`, `safety-gate`, `weekly-review`, each under 60 lines with a short description.
+- **One paste setup.** `INSTALL-PROMPT.md` interviews you with five questions and writes `user/profile.yaml` and `user/state.yaml`.
+- **`user/` overlay.** Your profile, state, skills and reference files. A user skill with the same name overrides a core one.
+- **Safe updates.** `oma-update.sh` replaces `.oma/` or a pack from a release folder or tag, moves the old copy to `_archive/`, never touches `user/`, runs a self check and prints the changelog. `--dry-run` first.
+- **Tier 0 scripts.** `preflight.py` checks the queue without waking a model, lints files for secrets and missing task fields, and logs each run to `logs/runs.jsonl`.
+- **Packs.** Add-on packs install to `packs/<name>/` with `oma-update.sh --pack`.
+- **Setup page.** The kit zip now carries `.oma/` and `user/` as well.
+- **Not yet tested end to end** on any AI tool; the v2 test log still covers the team kit only.
+
 ## v2 · 29 Nov 2026
 
 **Few agents, great skills.** The kit now follows one loop: Goal, Observe (context and skills), Think, Act (tools), Result.
