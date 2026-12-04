@@ -1,5 +1,10 @@
 # .oma changelog
 
+## 3.1.0 · 4 Dec 2026
+- The free kernel is the simple starter only: `KERNEL.md`, five core skills, `INSTALL-PROMPT.md`, `oma-update.sh`, `VERSION`.
+- `preflight.py` and the automation tooling moved to the paid Operator pack. Core skills now work without any script.
+- `oma-update.sh` checks the kernel itself after an update.
+
 ## 3.0.1 · 1 Dec 2026
 - Skills accept a shared copy that keeps `state.yaml` at the folder root as well as `user/state.yaml`.
 - One sync line format everywhere: `Sync state: <fact> (<date>)`.

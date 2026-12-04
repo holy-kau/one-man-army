@@ -29,12 +29,12 @@ _The fixed core. `oma-update.sh` replaces this folder on every release. Your own
 - Silent by default: if nothing needs the user, say so in one line.
 - Short outputs: ten lines or fewer unless asked.
 - Log a lesson only when something failed: one line in `logs/lessons.md`.
-- Check the queue with a script before waking a model (`preflight.py --check-queue`).
+- Empty inbox: stop in one line before reading anything else.
 
 ## Model tiers
 | Tier | Use for | Examples |
 |---|---|---|
-| 0 Script | Checks, counts, moves, lint | `preflight.py` |
+| 0 Script | Checks, counts, moves | your own scripts, if any |
 | 1 Fast model | Triage, summaries, routine drafts | inbox triage, morning brief |
 | 2 Frontier model | Judgement, plans, anything new | weekly review, a hard decision |
 Start at the lowest tier that can do the job. Escalate only on failure or real ambiguity.
@@ -49,7 +49,7 @@ Start at the lowest tier that can do the job. Escalate only on failure or real a
 | `user/skills/` | User | Your own skills; override core ones by name |
 | `user/ref/` | User | Context files, loaded only on demand |
 | `inbox/QUEUE.md` | Everyone | Tasks and `Sync state: <fact> (<date>)` lines for the builder |
-| `logs/runs.jsonl` | Scripts | One line per run |
+| `logs/runs.jsonl` | Agents | One line per run, if you keep a log |
 
 ## Sync rule
 Agents that cannot write `user/state.yaml` append `Sync state: <fact> (<date>)` to `inbox/QUEUE.md`. The builder folds each line into `state.yaml` and clears it. A shared copy may keep `user/` files at the folder root; skills accept both.

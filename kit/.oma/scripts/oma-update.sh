@@ -78,7 +78,7 @@ else
 fi
 
 if [ "$DRY" = 0 ]; then
-  if [ -f "$TARGET/.oma/scripts/preflight.py" ]; then python3 "$TARGET/.oma/scripts/preflight.py" --root "$TARGET" --self-check; fi
+  for f in KERNEL.md VERSION skills; do [ -e "$TARGET/.oma/$f" ] || { say "self-check: .oma/$f missing"; exit 5; }; done; say "self-check: ok (v$(cat "$TARGET/.oma/VERSION"))"
 fi
 AFTER="$(sum_user)"
 if [ "$BEFORE" = "$AFTER" ] || [ "$BEFORE" = none ]; then say "user/ checksum: $AFTER (untouched)"; else say "error: user/ changed ($BEFORE -> $AFTER)"; exit 4; fi

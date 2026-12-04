@@ -7,11 +7,11 @@ owner: Chief of Staff
 # Weekly review
 
 ## Load
-`user/state.yaml` or root `state.yaml` (goal, counts, open items), `logs/runs.jsonl` (last 7 days), last week's review in `outbox/`.
+`user/state.yaml` or root `state.yaml` (goal, counts, open items), `logs/runs.jsonl` if kept (last 7 days), last week's review in `outbox/`.
 
 ## Steps
 1. Counts: this week against last week, from `state.yaml`. No invented numbers.
-2. Runs: failures and skipped runs from `logs/runs.jsonl`. One line each.
+2. Runs: failures and skipped runs from the log, if kept. One line each.
 3. What moved the goal, what did not.
 4. One cut: a task, routine or skill to stop. One experiment for next week.
 5. Top 3 for next week, each tied to the goal.

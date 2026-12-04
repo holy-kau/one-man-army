@@ -16,15 +16,13 @@ Or use the setup page: [kaushikilango.com/tools/one-man-army](https://kaushikila
 
 | Layer | Path | Who owns it |
 |---|---|---|
-| **Kernel** | `kit/.oma/` | The release. `KERNEL.md` (Goal, Observe, Think, Act, Verify; approval rails; token economy; model tiers), five core skills (`morning-brief`, `inbox-triage`, `deep-work`, `safety-gate`, `weekly-review`) and two scripts. Replaced on every update |
+| **Kernel** | `kit/.oma/` | The release. `KERNEL.md` (Goal, Observe, Think, Act, Verify; approval rails; token economy; model tiers), five core skills (`morning-brief`, `inbox-triage`, `deep-work`, `safety-gate`, `weekly-review`) and the updater. Replaced on every update |
 | **Your overlay** | `kit/user/` | You. Profile, state, your own skills and reference files. Never touched by an update |
 | **The team kit** | the rest of `kit/` | The v2 charter, agent cards, security rules and the 17 skill library, for people who want the full team |
 
 **Updates.** `bash .oma/scripts/oma-update.sh <release> --dry-run` shows what changes; run it again without `--dry-run` to apply. The old kernel moves to `_archive/`, nothing is deleted, and `user/` is checksummed before and after.
 
-**Cheap to run.** `python3 .oma/scripts/preflight.py --check-queue` exits in milliseconds when there is nothing to do, so a scheduled agent costs no tokens on a quiet day. `--lint` checks a file for passwords, keys, card numbers and missing task fields before it leaves the folder.
-
-**Add-ons.** Optional paid packs for life domains (health and fitness habits, travel, lifestyle, dating, learning, investing tracking) install into `packs/` with the same updater. The free kit stands on its own without them.
+**Add-ons.** Optional paid packs install into `packs/` with the same updater: life domains, and the Pro infrastructure (scheduling, checks and evals) for people who run several AI tools. The free kit stands on its own without them.
 
 ## What's here
 
