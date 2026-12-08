@@ -16,7 +16,7 @@ Interview me with exactly five questions, one at a time. Wait for each answer.
 5. What must an agent never do or touch for you (people, money, topics, accounts)?
 
 Then write two files in full, ready to save, using only my answers:
-- user/profile.yaml with: name, work, timezone, goal_90d, protected_hours, tools (main and others), never (a list), approval: "ask before send, post, pay, book, sign up, delete".
+- user/profile.yaml with: name, work, timezone, goal_90d, protected_hours, tools (main and others), never (a list), approval: "ask before send, post, pay, book, sign up, delete", check_updates: true, seen_releases: [].
 - user/state.yaml with: updated (today), goal (with its measure and due date), anchors (my protected hours as a list), sprint_blocks, dates (any I gave), counts (all zero), open_items (empty list).
 
 Rules: no passwords, account numbers or money figures in either file. Where I gave no answer, write "ask later", never a guess.

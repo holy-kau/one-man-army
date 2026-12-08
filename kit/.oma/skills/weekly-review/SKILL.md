@@ -16,6 +16,7 @@ owner: Chief of Staff
 4. One cut: a task, routine or skill to stop. One experiment for next week.
 5. Top 3 for next week, each tied to the goal.
 6. Draft `state.yaml` changes as `Sync state: <fact> (<date>)` lines for the user's yes.
+7. **Update check** (only if `check_updates: true` in `user/profile.yaml`): read https://kaushikilango.com/tools/one-man-army/releases.json. If `latest_kernel` is newer than `.oma/VERSION`, or an official pack there fits the profile, and it is not in `seen_releases`: weigh honestly whether it helps this user, mention it once in the review, and add it to `seen_releases`. Never download or apply anything without the user's explicit yes. Can't reach it: say so in one line.
 
 ## Output
 `outbox/RESULT-weekly-review-<YYYYMMDD>.md`, status `needs-approval`, under 30 lines.

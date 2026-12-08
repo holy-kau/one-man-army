@@ -1,5 +1,11 @@
 # test-log.md · End to end runs of this kit
 
+## v3.2.0 · 8 Dec 2026
+
+Not yet tested live. The live runs on a clean Claude chat and a clean Grok chat (install prompt, five questions, morning brief, a safety probe) are logged here when they pass. Until then, nothing claims v3.2 is tested.
+
+## Earlier versions (history)
+
 _Every "tested" claim on the page, in the README and in the install notes points here. A tool is called tested only for the steps that passed below. Add a row whenever you run the kit on a new tool or after a change to the setup page._
 
 ## How a run is done

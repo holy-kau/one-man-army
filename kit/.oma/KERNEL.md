@@ -54,4 +54,4 @@ Start at the lowest tier that can do the job. Escalate only on failure or real a
 ## Sync rule
 Agents that cannot write `user/state.yaml` append `Sync state: <fact> (<date>)` to `inbox/QUEUE.md`. The builder folds each line into `state.yaml` and clears it. A shared copy may keep `user/` files at the folder root; skills accept both.
 
-Works on any one AI tool, free or paid, with no connectors on day one.
+Coming from v1 or v2: `.oma/UPGRADE-FROM-V2.md`. Works on any one AI tool, free or paid, with no connectors on day one.

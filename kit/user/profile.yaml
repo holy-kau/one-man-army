@@ -10,3 +10,5 @@ tools:
   others: []
 never: []                  # people, topics, accounts or actions agents must never touch
 approval: "ask before send, post, pay, book, sign up, delete"
+check_updates: true        # weekly-review checks the public release list; nothing is installed without your yes
+seen_releases: []          # versions already mentioned to you

@@ -1,5 +1,12 @@
 # .oma changelog
 
+## 3.2.0 · 8 Dec 2026
+- One clean single-agent starter kit: the v2 team kit (charter, agent cards, rhythm, memory and memory log, team skills) leaves the free kit.
+- Seven core skills: morning-brief, inbox-triage, deep-work, calendar-keeper (now with slot scoring), weekly-review, safety-gate, interview-me (five questions write your profile and state).
+- Opt-in update check: with `check_updates: true`, the weekly review reads the public release list, mentions a newer version once, and never installs anything without your yes.
+- `UPGRADE-FROM-V2.md`: one paste moves a v1 or v2 folder to v3; old files go to `_archive/`, nothing is deleted.
+- `AGENTS.md` is now a four-line boot pointer for AGENTS.md-native tools.
+
 ## 3.1.0 · 4 Dec 2026
 - The free kernel is the simple starter only: `KERNEL.md`, five core skills, `INSTALL-PROMPT.md`, `oma-update.sh`, `VERSION`.
 - `preflight.py` and the automation tooling moved to the paid Operator pack. Core skills now work without any script.
