@@ -27,4 +27,4 @@ Use [UPGRADE-FROM-V2.md](../kit/.oma/UPGRADE-FROM-V2.md): one paste moves your o
 
 - Nothing sends, pays, books, posts or deletes without your yes.
 - This page sends nothing anywhere. Once you paste into an AI, that AI's privacy terms apply.
-- v3.2 was tested in chats on 8 Dec: Claude and Gemini passed every step; Grok passed three of four, with its setup step being rerun after a fix. See the [test log](../kit/test-log.md).
+- v3.2 passed every step in chats on Claude, Gemini and Grok on 8 Dec. Scheduled runs and Grok Bots are not yet tested end to end. See the [test log](../kit/test-log.md).

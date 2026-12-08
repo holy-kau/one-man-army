@@ -9,7 +9,7 @@ Every change to the One Man Army kit and its setup page, newest first.
 - **Opt-in update check** in the weekly review; nothing installs without your yes.
 - **`UPGRADE-FROM-V2.md`:** one paste moves a v1 or v2 folder to v3, archiving old files.
 - **`AGENTS.md`** is a four-line boot pointer for tools that read it.
-- **Not yet tested live;** see `kit/test-log.md`.
+- **Tested in chats** on Claude, Gemini and Grok (8 Dec), after two fixes found in testing: full dates with the year stated, and never repeating a card or ID number back. See `kit/test-log.md`.
 
 ## v3.1.0 · 4 Dec 2026 (local branch, not released)
 

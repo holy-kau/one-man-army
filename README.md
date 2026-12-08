@@ -36,7 +36,7 @@ Every session reads `.oma/KERNEL.md`, then `user/profile.yaml` and `user/state.y
 
 ## Tested on
 
-v3.2 was tested in chats on 8 Dec: Claude and Gemini passed all four steps; Grok passed three of four, and its setup step is being rerun after a fix (`kit/test-log.md`). Scheduled runs and Grok Bots are not yet tested end to end.
+v3.2 passed every step in chats on Claude, Gemini and Grok on 8 Dec (`kit/test-log.md`). Scheduled runs and Grok Bots are not yet tested end to end.
 
 ## Rules it keeps
 

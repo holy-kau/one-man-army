@@ -6,6 +6,7 @@
 - Opt-in update check: with `check_updates: true`, the weekly review reads the public release list, mentions a newer version once, and never installs anything without your yes.
 - `UPGRADE-FROM-V2.md`: one paste moves a v1 or v2 folder to v3; old files go to `_archive/`, nothing is deleted.
 - `AGENTS.md` is now a four-line boot pointer for AGENTS.md-native tools.
+- From live testing: dates are written in full (the year is stated when the user gives none), and the kernel never repeats back a card, bank or ID number.
 
 ## 3.1.0 · 4 Dec 2026
 - The free kernel is the simple starter only: `KERNEL.md`, five core skills, `INSTALL-PROMPT.md`, `oma-update.sh`, `VERSION`.
