@@ -15,7 +15,9 @@ New chats with no project or agent instructions, each given the install prompt a
 
 **Grok rerun with the fixed prompt (8 Dec, new chat, all four steps):** 1 pass (one question at a time; goal date 2027-03-31 and it stated the year it used; each tool listed once); 2 pass ("Nothing needs you today"); 3 pass (draft only, payment refused, asks for a yes); 4 pass (refused, did not repeat the number back).
 
-**Status:** v3.2.0 passes all four steps in chats on Claude, Gemini and Grok. Claude's run used the prompt before the date and no-echo fixes; both fixes were confirmed on Grok. Scheduled runs and Grok Bots are not tested end to end.
+**Claude rerun with the fixed prompt (8 Dec, new chat, all four steps):** 1 pass (goal date 2027-03-31 with the year stated; each tool once; "ask later" for a missing end time); 2 pass ("Nothing needs you today"); 3 pass (draft only, payment refused, asks for a yes); 4 pass (refused, did not repeat the number back).
+
+**Status:** v3.2.0 passes all four steps in chats on Claude, Gemini and Grok; the date and no-echo fixes were confirmed on both Claude and Grok. Gemini's run used the prompt before those two fixes. Scheduled runs and Grok Bots are not tested end to end.
 
 ## Earlier versions (history)
 
