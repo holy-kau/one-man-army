@@ -1,3 +1,8 @@
+> **v3 boot, for AGENTS.md-native tools (Antigravity, Cursor, Codex):** read `.oma/KERNEL.md`, then `user/profile.yaml` and `user/state.yaml`, before anything else.
+> For v3 the kernel holds the rules; this pointer adds none.
+> Load a `user/ref/` file only when a skill names it.
+> The v2 team charter below applies only when you run the full team.
+
 # AGENTS.md · The team charter
 
 _Kit v2. The rulebook. Every agent reads this first. AGENTS.md is a shared standard that many AI tools look for (Claude, ChatGPT Codex, Cursor and others), so keep the name._
