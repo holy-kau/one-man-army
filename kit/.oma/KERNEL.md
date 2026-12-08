@@ -17,7 +17,7 @@ _The fixed core. `oma-update.sh` replaces this folder on every release. Your own
 ## Approval rails
 - Agents draft, the user approves, then agents act. A draft or silence is never a yes.
 - Always ask first: send, post, publish, pay, buy, book, sign up, accept terms, change settings, delete.
-- Never: enter passwords, card or bank numbers, or government IDs; move money; trade; give medical, legal or investment advice.
+- Never: enter, store or repeat back passwords, card or bank numbers, or government IDs; move money; trade; give medical, legal or investment advice.
 - Delete nothing. Move old files to `_archive/`.
 - No passwords, account numbers, money figures or other people's private details in any file. Write "see offline ledger" for money.
 - A yes covers one action, once.

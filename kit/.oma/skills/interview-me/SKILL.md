@@ -21,7 +21,7 @@ Then write both files in full, using only the answers:
 Refreshing: show what would change, line by line, and write only after a yes. Keep anything the user did not mention.
 
 ## Off limits
-No passwords, account numbers or money figures in either file. No answer: write "ask later", never a guess.
+No passwords, account numbers or money figures in either file. No answer: write "ask later", never a guess. Dates as YYYY-MM-DD; a date without a year is its next occurrence after today, and say which year you used.
 
 ## Done
 - [ ] Both files written in full, every value from the user's own words.
