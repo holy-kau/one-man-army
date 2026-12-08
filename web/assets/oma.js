@@ -13,6 +13,8 @@
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
+      var bar = tab.closest('.preview__bar');
+      if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, tab.offsetLeft - 12);
       if (focus) tab.focus();
     }
     tabs.forEach(function (t, i) {

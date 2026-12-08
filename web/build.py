@@ -5,10 +5,10 @@
   python3 web/build.py --sync     builds, then copies dist/tools/one-man-army/ into the live site folder
                                   (~/HQ/Projects/kaushikilango-site/site/tools/one-man-army/). Nothing else in site/ changes.
 
-The page uses files from the taste skill (design-taste-frontend); only the ones it needs are copied in, at build time
-(TASTE_SKILL, below). Writes the whole /tools/one-man-army/ tree:
+The landing page carries its own stylesheet and script (web/assets/oma.css, oma.js); no design kit files are copied.
+Writes the whole /tools/one-man-army/ tree:
   index.html            the landing page (web/landing.html)
-  start/index.html      the six step setup page (primer/primer.template.html with every kit file injected)
+  start/index.html      the setup page (web/start.md through web/page.template.html, with a Copy prompt button)
   handbook/ changelog/ privacy/   pages rendered from Markdown into web/page.template.html
   llms.txt              the agent entry point (web/llms.txt, with agent and skill links filled in)
   kit/**.md             the raw kit files, lane and skill markers removed
@@ -20,12 +20,6 @@ import datetime, html, json, os, pathlib, re, shutil, sys, zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT, WEB = ROOT / "kit", ROOT / "web"
 SITE = pathlib.Path.home() / "HQ/Projects/kaushikilango-site/site"
-TASTE = pathlib.Path.home() / "HQ/Projects/kaushikilango-site/.claude/skills/design-taste-frontend/assets"
-FRAGMENTS = ["code", "window", "doc", "checklist", "notify", "chat", "search", "stat", "toggles"]
-TASTE_FILES = (["system.css", "system.js", "motion/motion.css", "motion/motion.js", "layout/layout.css", "layout/layout.js",
-                "icons/icon.css", "ui/base.css", "ui/cards.css", "ui/ui.js", "ui/icons/md.svg", "moments/moments.js", "moments/lib.js",
-                "moments/iris-opens/moment.js", "moments/iris-opens/moment.css", "moments/iris-opens/meta.json"]
-               + [f"ui/{n}/{f}" for n in FRAGMENTS for f in ("fragment.css", "fragment.js", "meta.json")])
 BASE = "https://kaushikilango.com/tools/one-man-army/"
 REPO = "https://github.com/holy-kau/one-man-army"
 # Level 3 "Talk to us" address. Unset: the page says the contact link is coming soon (no address is invented).
@@ -119,10 +113,6 @@ def main(root, sync=False):
         land = land.replace("/*VERSION*/", ver).replace("/*ZIP*/", zip_name).replace("/*REPO*/", REPO).replace("/*CONTACT*/", contact)
         (out / "index.html").write_text(land, encoding="utf-8")
     if (WEB / "favicon.svg").exists(): shutil.copy(WEB / "favicon.svg", out / "favicon.svg")
-    for f in TASTE_FILES:
-        src = TASTE / f
-        if not src.exists(): sys.exit(f"missing taste skill file: {src}")
-        (out / "assets" / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(src, out / "assets" / f)
     if (WEB / "assets").exists(): shutil.copytree(WEB / "assets", out / "assets", dirs_exist_ok=True)
 
     # raw kit for agents

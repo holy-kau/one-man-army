@@ -53,6 +53,12 @@ footer a{color:var(--soft)}
 footer b{color:var(--ink);font-weight:500}
 a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 .skip{position:absolute;left:16px;top:-60px;z-index:10;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:0.9375rem}.skip:focus-visible{top:12px;outline:2px solid var(--acc);outline-offset:2px}
+.copy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+.copy-row span{font:400 0.8125rem "Geist Mono",monospace;color:var(--soft)}
+.copy-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);font:600 0.9375rem "DM Sans",system-ui,sans-serif;cursor:pointer;transition:background-color .2s,transform .12s}
+.copy-btn:hover{background:#5fd3d5}.copy-btn:active{transform:scale(.97)}
+.copy-btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.copy-btn{transition:none}}
 @media(prefers-contrast:more){:root{--soft:#c5d0d4;--line:rgba(233,239,239,.4)}}
 </style>
 </head>
@@ -65,5 +71,22 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4p
   </main>
 </div>
 <footer><div class="wrap"><a href="/*UP*/privacy/">Privacy</a> · <a href="/*UP*/llms.txt">llms.txt</a> · One Man Army v3.2.0 · <b>Built by kaushik.md</b></div></footer>
+<script>
+(function () {
+  if (!/\/start\/(index\.html)?$/.test(location.pathname)) return;
+  var pre = document.querySelector('main pre'); if (!pre) return;
+  var row = document.createElement('div'); row.className = 'copy-row';
+  var label = document.createElement('span'); label.textContent = 'Setup prompt';
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'Copy prompt';
+  var live = document.createElement('span'); live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); live.className = 'copy-live';
+  row.appendChild(label); row.appendChild(b); pre.parentNode.insertBefore(row, pre); pre.parentNode.insertBefore(live, pre.nextSibling);
+  b.addEventListener('click', function () {
+    var text = pre.textContent.trim();
+    function done(ok) { b.textContent = ok ? 'Copied' : 'Select and copy'; live.textContent = ok ? 'Prompt copied. Paste it into your AI.' : ''; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+})();
+</script>
 </body>
 </html>
