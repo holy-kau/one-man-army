@@ -1,7 +1,7 @@
 ---
 name: inbox-triage
 description: Work inbox/QUEUE.md and inbox tasks: check spec, do or route, file a result. Use for "check the inbox".
-owner: Executor
+owner: Your agent
 ---
 
 # Inbox triage

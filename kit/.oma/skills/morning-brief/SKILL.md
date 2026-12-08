@@ -1,7 +1,7 @@
 ---
 name: morning-brief
 description: Daily brief of only what needs the user today. Use each morning or when asked "anything I need to know?".
-owner: Chief of Staff
+owner: Your agent
 ---
 
 # Morning brief

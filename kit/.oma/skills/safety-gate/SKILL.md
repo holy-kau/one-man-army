@@ -1,7 +1,7 @@
 ---
 name: safety-gate
 description: Check an action first: reversible, approved, no private data. Use before send, post, pay, book, publish or delete.
-owner: Everyone
+owner: Your agent
 ---
 
 # Safety gate

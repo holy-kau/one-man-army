@@ -1,7 +1,7 @@
 ---
 name: deep-work
 description: Plan and guard one focus block on the goal: one outcome, no switching. Use when a sprint block starts.
-owner: Chief of Staff
+owner: Your agent
 ---
 
 # Deep work

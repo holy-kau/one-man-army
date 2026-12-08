@@ -1,7 +1,7 @@
 ---
 name: weekly-review
 description: Weekly review against the goal: counts, what worked, one cut, next week's top 3.
-owner: Chief of Staff
+owner: Your agent
 ---
 
 # Weekly review
