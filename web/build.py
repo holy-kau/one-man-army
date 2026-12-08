@@ -15,7 +15,7 @@ The page uses files from the taste skill (design-taste-frontend); only the ones 
   assets/               web/assets, copied as is
 No dependencies beyond the standard library.
 """
-import html, json, pathlib, re, shutil, sys
+import datetime, html, json, os, pathlib, re, shutil, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT, WEB = ROOT / "kit", ROOT / "web"
@@ -27,6 +27,9 @@ TASTE_FILES = (["system.css", "system.js", "motion/motion.css", "motion/motion.j
                 "moments/iris-opens/moment.js", "moments/iris-opens/moment.css", "moments/iris-opens/meta.json"]
                + [f"ui/{n}/{f}" for n in FRAGMENTS for f in ("fragment.css", "fragment.js", "meta.json")])
 BASE = "https://kaushikilango.com/tools/one-man-army/"
+REPO = "https://github.com/holy-kau/one-man-army"
+# Level 3 "Talk to us" address. Unset: the page says the contact link is coming soon (no address is invented).
+CONTACT_EMAIL = os.environ.get("OMA_CONTACT_EMAIL", "").strip()
 MARK = re.compile(r"<!--(lane|skill):[\w|-]+-->")
 
 
@@ -105,13 +108,16 @@ def main(root, sync=False):
     out = root / "tools/one-man-army"; out.mkdir(parents=True)
     if (SITE / "fonts").exists(): shutil.copytree(SITE / "fonts", root / "fonts")
 
-    # setup page
-    blob = json.dumps(files, ensure_ascii=False).replace("</", "<\\/")
-    primer = (ROOT / "primer/primer.template.html").read_text(encoding="utf-8").replace("/*KIT_JSON*/", blob, 1)
-    (out / "start").mkdir(); (out / "start/index.html").write_text(primer, encoding="utf-8")
+    ver = (KIT / ".oma/VERSION").read_text(encoding="utf-8").strip()
+    zip_name = f"one-man-army-v{ver}.zip"
+    contact = (f'<a class="link" href="mailto:{html.escape(CONTACT_EMAIL)}?subject=Founding%20Corporate%20Deployment">Talk to us</a>'
+               if CONTACT_EMAIL else '<span class="muted">Talk to us: contact link coming soon.</span>')
 
     # landing page and assets
-    if (WEB / "landing.html").exists(): shutil.copy(WEB / "landing.html", out / "index.html")
+    if (WEB / "landing.html").exists():
+        land = (WEB / "landing.html").read_text(encoding="utf-8")
+        land = land.replace("/*VERSION*/", ver).replace("/*ZIP*/", zip_name).replace("/*REPO*/", REPO).replace("/*CONTACT*/", contact)
+        (out / "index.html").write_text(land, encoding="utf-8")
     if (WEB / "favicon.svg").exists(): shutil.copy(WEB / "favicon.svg", out / "favicon.svg")
     for f in TASTE_FILES:
         src = TASTE / f
@@ -124,14 +130,27 @@ def main(root, sync=False):
         f = out / "kit" / p; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(MARK.sub("", t), encoding="utf-8")
 
+    # the kit as one zip (every file, scripts included), and the public release list the opt-in update check reads
+    with zipfile.ZipFile(out / zip_name, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(KIT.rglob("*")):
+            if f.is_file() and f.name != ".DS_Store":
+                z.write(f, "one-man-army/" + f.relative_to(KIT).as_posix())
+    notes = re.search(rf"^## v{re.escape(ver)}.*?\n(.*?)(?=^## |\Z)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M | re.S)
+    summary = " ".join(re.sub(r"[*`]", "", l.lstrip("- ")).strip() for l in (notes.group(1) if notes else "").splitlines() if l.startswith("- "))
+    (out / "releases.json").write_text(json.dumps({
+        "latest_kernel": ver, "released": datetime.date.today().isoformat(), "changelog": summary,
+        "github_release_url": f"{REPO}/releases/tag/v{ver}", "download": BASE + zip_name,
+        "packs": [], "note": "Static file. Agents read it only when check_updates is true; nothing is installed without the user's yes."
+    }, indent=2) + "\n", encoding="utf-8")
+
     # llms.txt
-    agents = [p for p in files if p.startswith("agents/") and not p.endswith("README.md")]
-    skills = [p for p in files if re.match(r"skills/[^/]+/SKILL\.md$", p) and "_template" not in p]
+    agents = []
+    skills = [p for p in files if re.match(r"\.oma/skills/[^/]+/SKILL\.md$", p)]
     desc = lambda t: (re.search(r"^description:\s*(.+)$", t, re.M) or re.search(r"^_?(.+?)_?$", t, re.M)).group(1).strip()
     first = lambda t: re.sub(r"^#\s*", "", t.strip().split("\n")[0])
     llms = (WEB / "llms.txt").read_text(encoding="utf-8")
     llms = llms.replace("/*AGENT_LINKS*/", "\n".join(f"- [{first(files[p])}]({BASE}kit/{p})" for p in agents))
-    llms = llms.replace("/*SKILL_LINKS*/", "\n".join(f"- [{p.split('/')[1]}]({BASE}kit/{p}): {desc(files[p])}" for p in skills))
+    llms = llms.replace("/*SKILL_LINKS*/", "\n".join(f"- [{p.split('/')[2]}]({BASE}kit/{p}): {desc(files[p])}" for p in skills)).replace("/*ZIP*/", BASE + zip_name)
     (out / "llms.txt").write_text(llms, encoding="utf-8")
 
     # Markdown pages
@@ -139,7 +158,7 @@ def main(root, sync=False):
     if tpl_path.exists():
         tpl = tpl_path.read_text(encoding="utf-8")
         toc, parts = [], []
-        for name in ["README.md", "AGENTS.md", "security.md", "HOW-WE-WORK.md", "tools.md"]:
+        for name in ["README.md", "AGENTS.md", ".oma/KERNEL.md", ".oma/INSTALL-PROMPT.md", ".oma/UPGRADE-FROM-V2.md"]:
             parts.append(f'<section class="doc" id="{slug(name)}">' + md(files[name], prefix=slug(name) + "-", toc=None, shift=1)
                          .replace("<h2 ", "<h2 data-file=\"" + name + "\" ", 1) + "</section>")
             toc.append((slug(name), name))
@@ -150,13 +169,18 @@ def main(root, sync=False):
         (out / "changelog").mkdir(); (out / "changelog/index.html").write_text(page(tpl, "Changelog · One Man Army", "Every change to the One Man Army kit, dated.", cl, 1), encoding="utf-8")
         pv = md((WEB / "privacy.md").read_text(encoding="utf-8"))
         (out / "privacy").mkdir(); (out / "privacy/index.html").write_text(page(tpl, "Privacy · One Man Army", "What the One Man Army pages collect: nothing.", pv, 1), encoding="utf-8")
+        st = (WEB / "start.md").read_text(encoding="utf-8").replace("/*ZIP*/", zip_name).replace("/*REPO*/", REPO).replace("/*VERSION*/", ver)
+        st = st.replace("/*INSTALL_PROMPT*/", files[".oma/INSTALL-PROMPT.md"].split("```", 2)[1].strip("\n") if "```" in files[".oma/INSTALL-PROMPT.md"] else "")
+        (out / "start").mkdir(); (out / "start/index.html").write_text(page(tpl, "Set up One Man Army", "Set up the One Man Army starter kit in one sitting.", md(st), 1), encoding="utf-8")
 
     n = sum(1 for _ in out.rglob("*") if _.is_file())
     print(f"{len(files)} kit files, {n} files written -> {out}")
     if sync:
         dest = SITE / "tools/one-man-army"
         if not SITE.is_dir(): sys.exit(f"site folder not found: {SITE}")
-        if dest.exists(): shutil.rmtree(dest)
+        if dest.exists():  # never erase: the previous version moves to the archive
+            arch = pathlib.Path.home() / "HQ/Archive" / f"site-sync-{datetime.datetime.now():%Y%m%d-%H%M%S}"
+            arch.mkdir(parents=True); shutil.move(str(dest), str(arch / "one-man-army")); print(f"previous site -> {arch}")
         shutil.copytree(out, dest)
         print(f"synced -> {dest}")
 
