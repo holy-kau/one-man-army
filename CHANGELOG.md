@@ -2,7 +2,7 @@
 
 Every change to the One Man Army kit and its setup page, newest first.
 
-## v3.2.0 · 8 Dec 2026 (local branch, not released)
+## v3.2.0 · 8 Dec 2026
 
 - **One clean single-agent starter kit.** The v2 team kit (charter, agent cards, rhythm, memory and memory log, the 17 team skills, and the v2 guides) leaves the free kit; Git history keeps it.
 - **Seven core skills:** morning-brief, inbox-triage, deep-work, calendar-keeper (with slot scoring), weekly-review, safety-gate, interview-me.
@@ -11,11 +11,11 @@ Every change to the One Man Army kit and its setup page, newest first.
 - **`AGENTS.md`** is a four-line boot pointer for tools that read it.
 - **Tested in chats** on Claude, Gemini and Grok (8 Dec), after two fixes found in testing: full dates with the year stated, and never repeating a card or ID number back. See `kit/test-log.md`.
 
-## v3.1.0 · 4 Dec 2026 (local branch, not released)
+## v3.1.0 · 4 Dec 2026 (not released on its own; part of v3.2.0)
 
 - **Free starter only.** The public kernel keeps `KERNEL.md`, five core skills, the install prompt, the updater and blank `user/` templates. Automation tooling moved to the paid pack; every core skill works with no script.
 
-## v3.0.0 · 1 Dec 2026 (local branch, not released)
+## v3.0.0 · 1 Dec 2026 (not released on its own; part of v3.2.0)
 
 **A kernel you never edit, an overlay you own.** One Man Army now works out of the box on any one AI tool, free or paid, with no connectors on day one.
 

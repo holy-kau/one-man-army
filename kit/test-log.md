@@ -68,6 +68,5 @@ Fixed after this run: the practice task now says no slot inside protected time, 
 
 ## Not yet run end to end
 
-- Gemini: used for briefs and research outside this kit; no logged run yet.
 - Scheduled runs (Claude scheduled tasks, Grok routines) and Grok Bots.
 - ChatGPT, Muse, Perplexity, Copilot, DeepSeek and offline models: should work, not yet tested.
