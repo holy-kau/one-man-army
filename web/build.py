@@ -146,7 +146,7 @@ def main(root, sync=False):
     # Markdown pages
     tpl_path = WEB / "page.template.html"
     if tpl_path.exists():
-        tpl = tpl_path.read_text(encoding="utf-8")
+        tpl = tpl_path.read_text(encoding="utf-8").replace("/*VERSION*/", ver)
         toc, parts = [], []
         for name in ["README.md", "AGENTS.md", ".oma/KERNEL.md", ".oma/INSTALL-PROMPT.md", ".oma/UPGRADE-FROM-V2.md"]:
             parts.append(f'<section class="doc" id="{slug(name)}">' + md(files[name], prefix=slug(name) + "-", toc=None, shift=1)
