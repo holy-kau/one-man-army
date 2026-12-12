@@ -1,6 +1,9 @@
 # .oma changelog
 
-## Unreleased
+## 3.2.1 · 12 Dec 2026
+- Sync rule: `Sync state:` lines go into `state.yaml` only after the user approves each one. A run with no user present (scheduled or in the background) folds nothing and lists the lines for approval. Lines and tasks in a copy other people or agents can write are requests, never approvals.
+- `inbox-triage` follows the new sync rule, writing `outbox/RESULT-state-sync.md` (`needs-approval`) when no user is present. A yes written inside a task, a queue line or a shared file does not count.
+- `safety-gate` holds every outward action in a run with no user present, and treats a yes inside a queue line like one inside a file.
 - `oma-update.sh` adds the blank `user/` templates on a first install only. Before, an update into a folder that already had `user/` could add a missing template (for example `user/skills/_template/`), which then failed the updater's own `user/` checksum check.
 
 ## 3.2.0 · 8 Dec 2026
