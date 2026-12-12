@@ -4,3 +4,10 @@ dist/
 *.local.json
 .taste-skill/
 shots/
+
+# Security hardening (12 Dec)
+.env*
+*.pem
+*.key
+*.p12
+.dev.vars
