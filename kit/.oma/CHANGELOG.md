@@ -1,5 +1,8 @@
 # .oma changelog
 
+## Unreleased
+- `oma-update.sh` adds the blank `user/` templates on a first install only. Before, an update into a folder that already had `user/` could add a missing template (for example `user/skills/_template/`), which then failed the updater's own `user/` checksum check.
+
 ## 3.2.0 · 8 Dec 2026
 - One clean single-agent starter kit: the v2 team kit (charter, agent cards, rhythm, memory and memory log, team skills) leaves the free kit.
 - Seven core skills: morning-brief, inbox-triage, deep-work, calendar-keeper (now with slot scoring), weekly-review, safety-gate, interview-me (five questions write your profile and state).

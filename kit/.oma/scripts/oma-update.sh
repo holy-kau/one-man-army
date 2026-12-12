@@ -67,8 +67,8 @@ else
   else
     if [ -d "$TARGET/.oma" ]; then mkdir -p "$TARGET/_archive"; mv "$TARGET/.oma" "$TARGET/_archive/oma-$OLDV-$TS"; say "old kernel moved to _archive/oma-$OLDV-$TS"; fi
     mkdir -p "$TARGET/.oma"; cp -Rp "$NEW/." "$TARGET/.oma/"
-    # First install only: blank user templates. Existing user files are never overwritten.
-    if [ -d "$NEW/../user" ]; then
+    # First install only (no user/ folder yet): blank user templates. An update never adds to user/.
+    if [ "$BEFORE" = none ] && [ -d "$NEW/../user" ]; then
       (cd "$NEW/../user" && find . -type f ! -name .DS_Store -print0 | while IFS= read -r -d '' f; do
         [ -e "$TARGET/user/$f" ] || { mkdir -p "$TARGET/user/$(dirname "$f")"; cp -p "$f" "$TARGET/user/$f"; say "  new user/${f#./}"; }; done)
     fi
